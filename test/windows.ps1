@@ -7,7 +7,7 @@ $client = "$pub\client.exe"; $data = "$env:ProgramData\Paker Parental Control"; 
 $nrpt = 'HKLM:\SYSTEM\CurrentControlSet\Services\Dnscache\Parameters\DnsPolicyConfig'
 $script:bad = 0
 function Check($name, $ok, $info = '') {
-  if ($ok) { Write-Host "OK   $name" } else { $script:bad++; Write-Host "::error title=$name::$("$info" -replace "`r?`n", ' | ')" }
+  if ($ok) { Write-Host "OK   $name" } else { $script:bad++; Write-Host "::error title=$name::$name – $("$info" -replace "`r?`n", ' | ')" }
 }
 function Ask { $r = & $client @args; ($r -join "`n") }
 function Wait-For([scriptblock]$what, $sec = 40) { for ($i = 0; $i -lt $sec; $i++) { if (& $what) { return $true }; Start-Sleep 1 }; $false }
@@ -31,6 +31,8 @@ $days = (0..6 | ForEach-Object { "day$_=0,1440,60" }) -join '\n'
 Check 'konto administratora odrzucone' ((Ask SET 2468 $me "on=1\n$days") -match 'admin')
 Check 'zasady dziecka' ((Ask SET 2468 $kid "on=1\n$days\nai=1\nsite=tiktok.com\napp=0,gra.exe") -eq 'OK')
 Start-Sleep 4; Check 'u rodzica strony działają' ((Dns tiktok.com) -and (Dns example.com))
+
+$real = try { (Resolve-DnsName pornhub.com -Type A -DnsOnly -ErrorAction Stop).IPAddress -join ',' } catch { 'brak' }
 
 # ── logowanie dziecka ──
 Set-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server' fDenyTSConnections 0
@@ -67,6 +69,7 @@ Check 'dziecko nie odczyta danych' ((AsKid "type `"$data\main.ini`"") -match 'de
 Copy-Item "$pub\gra.exe" "$pub\lekcje.exe"
 AsKid "start $pub\gra.exe" | Out-Null; Start-Sleep 6; Check 'gra zamknięta' (-not (Get-Process gra -ErrorAction SilentlyContinue))
 AsKid "start $pub\lekcje.exe" | Out-Null; Start-Sleep 6; Check 'gra ze zmienioną nazwą zamknięta' (-not (Get-Process lekcje -ErrorAction SilentlyContinue))
+$log = Get-Content "$data\log.txt" -Raw -Encoding UTF8; Check 'usługa zapisała zamknięcie obu' ($log -match 'zamknięto gra.exe' -and $log -match 'zamknięto lekcje.exe') $log
 $g = Start-Process "$pub\gra.exe" -PassThru; Start-Sleep 6; Check 'u rodzica ta sama gra działa' (-not $g.HasExited); Stop-Process $g -ErrorAction SilentlyContinue
 
 # ── strony ──
@@ -77,15 +80,14 @@ Ask SET 2468 $kid "on=1\n$days\nadult=1\nai=1\nsite=tiktok.com\napp=0,gra.exe" |
 $child = try { [bool](Resolve-DnsName example.com -Server 86.54.11.12 -DnsOnly -QuickTimeout -ErrorAction Stop) } catch { $false }
 if ($child) { Check 'filtr dzieci: zwykłe strony działają' (Dns example.com); Check 'filtr dzieci: blokada z listy dalej działa' (-not (Dns tiktok.com))
   $f = try { (Resolve-DnsName pornhub.com -Type A -DnsOnly -ErrorAction Stop).IPAddress -join ',' } catch { 'brak' }
-  $o = try { (Resolve-DnsName pornhub.com -Type A -Server 1.1.1.1 -DnsOnly -ErrorAction Stop).IPAddress -join ',' } catch { 'brak' }
-  Check 'filtr dzieci: strona 18+ zablokowana' ($f -ne $o) "$f / $o"
+  Check 'filtr dzieci: strona 18+ zablokowana' ($real -ne 'brak' -and $f -ne $real) "$f / $real"
 } else { Write-Host '::warning::Serwer DNS4EU nie odpowiada z tego komputera, próba filtra 18+ pominięta' }
 Ask SET 2468 $kid "on=1\n$days\nai=1\nsite=tiktok.com\napp=0,gra.exe" | Out-Null
 
 # ── czas ──
 $t1 = [int]((Ask INFO 2468 $kid) -split "`n")[5]; Start-Sleep 20; $t2 = [int]((Ask INFO 2468 $kid) -split "`n")[5]
 Check 'czas liczony' (($t2 - $t1) -ge 15 -and ($t2 - $t1) -le 27) "$t1 -> $t2"
-Shot 'dziecko'
+Shot 'dziecko'; Copy-Item "$data\log.txt" win\
 Ask ADD 2468 $kid -60 | Out-Null
 Start-Sleep 5; Shot 'koniec-czasu'
 Check 'po czasie ekran logowania' (Wait-For { (KidState) -eq 'Disc' } 40) (quser 2>&1 | Out-String)

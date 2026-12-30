@@ -30,8 +30,8 @@ bool ask(const std::string &request, std::string &answer) {
     if (p == INVALID_HANDLE_VALUE) return false;
 #ifndef TESTMODE
     // po drugiej stronie musi być usługa (sesja 0), a nie program dziecka udający ją, żeby poznać PIN
-    ULONG pid = 0; DWORD session = 1;
-    if (!GetNamedPipeServerProcessId(p, &pid) || !ProcessIdToSessionId(pid, &session) || session != 0) { CloseHandle(p); return false; }
+    ULONG session = 1;
+    if (!GetNamedPipeServerSessionId(p, &session) || session != 0) { CloseHandle(p); return false; }
 #endif
     DWORD mode = PIPE_READMODE_MESSAGE, n = 0;
     SetNamedPipeHandleState(p, &mode, NULL, NULL);
