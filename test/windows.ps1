@@ -93,7 +93,7 @@ foreach ($v in 'light-pl', 'dark-pl', 'light-de', 'dark-ru', 'light-zh', 'light-
   New-Item -ItemType Directory -Force "win\$v" | Out-Null
   $x = Start-Process "$env:ProgramFiles\Parental Control by Paker\ParentalControl.exe" "/ekrany `"$PWD\win\$v`" 2468" -PassThru; $x.WaitForExit(30000) | Out-Null
   if (-not $x.HasExited) { $x.Kill() }
-  Check "panel $v" ((Get-ChildItem "win\$v\*.bmp").Count -eq 7)
+  Check "panel $v" ((Get-ChildItem "win\$v\*.bmp").Count -eq 7 -and ([IO.File]::ReadAllBytes("$PWD\win\$v\2.bmp") | Select-Object -Skip 900000 -First 3000 | Measure-Object -Sum).Sum -gt 0)
 }
 Shot 'dziecko'; Copy-Item "$data\log.txt" win\
 Ask ADD 2468 $kid -60 | Out-Null

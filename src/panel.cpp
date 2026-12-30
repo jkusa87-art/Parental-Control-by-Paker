@@ -398,7 +398,7 @@ void shots(const std::wstring &dir, const std::wstring &code) {
     auto save = [&](int n) {
         wait(); RECT r; GetWindowRect(wnd, &r); int W = r.right - r.left, H = r.bottom - r.top; HDC dc = GetDC(NULL), mem = CreateCompatibleDC(dc);
         BITMAPINFO b = {}; b.bmiHeader = {sizeof(BITMAPINFOHEADER), W, H, 1, 24, BI_RGB, 0, 0, 0, 0, 0}; void *px; HBITMAP bm = CreateDIBSection(dc, &b, DIB_RGB_COLORS, &px, NULL, 0); HGDIOBJ o = SelectObject(mem, bm);
-        PrintWindow(wnd, mem, 2); GdiFlush(); DWORD size = ((W * 3 + 3) & ~3) * H, w; BITMAPFILEHEADER f = {0x4D42, 54 + size, 0, 0, 54};
+        SetWindowPos(wnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE); RedrawWindow(wnd, NULL, NULL, RDW_INVALIDATE | RDW_ALLCHILDREN | RDW_UPDATENOW); wait(); BitBlt(mem, 0, 0, W, H, dc, r.left, r.top, SRCCOPY | CAPTUREBLT); GdiFlush(); DWORD size = ((W * 3 + 3) & ~3) * H, w; BITMAPFILEHEADER f = {0x4D42, 54 + size, 0, 0, 54};
         HANDLE h = CreateFileW((dir + L"\\" + std::to_wstring(n) + L".bmp").c_str(), GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
         if (h != INVALID_HANDLE_VALUE) { WriteFile(h, &f, 14, &w, NULL); WriteFile(h, &b.bmiHeader, 40, &w, NULL); WriteFile(h, px, size, &w, NULL); CloseHandle(h); }
         SelectObject(mem, o); DeleteObject(bm); DeleteDC(mem); ReleaseDC(NULL, dc);
