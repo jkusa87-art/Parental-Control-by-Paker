@@ -11,3 +11,10 @@ b stage/ParentalControl.exe
 v=$(sed -n 's/^#define VERSION L"\(.*\)"/\1/p' src/ipc.h)
 cp res/icon.ico installer/
 (cd installer && makensis -V2 -DVERSION=$v -DSRCDIR=../stage parental.nsi)
+mkdir -p dist; cp installer/ParentalControl-Setup.exe dist/; (cd dist && sha256sum ParentalControl-Setup.exe > SHA256SUMS.txt)
+if [ "$1" = ci ]; then                                  # narzędzia do prób na Windowsie, nie trafiają do wydania
+  mkdir -p tools-ci
+  x86_64-w64-mingw32-g++ -std=c++17 -static -municode -D_WIN32_WINNT=0x0A00 -o tools-ci/client.exe test/client.cpp src/ipc.cpp
+  x86_64-w64-mingw32-windres test/gra.rc build/gra.o
+  x86_64-w64-mingw32-g++ -static -municode -mwindows -o tools-ci/gra.exe test/gra.cpp build/gra.o
+fi

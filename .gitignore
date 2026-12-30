@@ -2,3 +2,5 @@ build/
 stage/
 installer/*.exe
 installer/icon.ico
+dist/
+tools-ci/

@@ -1,0 +1,57 @@
+name: Budowanie i testy
+on:
+  push:
+    branches: ['main', 'test-*', 'wydaj-v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y g++-mingw-w64-x86-64-posix nsis
+      - run: ./build.sh ci
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: dist, if-no-files-found: error }
+      - uses: actions/upload-artifact@v4
+        with: { name: narzedzia, path: tools-ci, if-no-files-found: error }
+  windows:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix: { os: [windows-2022, windows-2025] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: windows, path: dist }
+      - uses: actions/download-artifact@v4
+        with: { name: narzedzia, path: tools-ci }
+      - name: Instalacja, konto dziecka, limity, blokady, odinstalowanie
+        shell: pwsh
+        run: ./test/windows.ps1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'dowody-${{ matrix.os }}', path: win }
+  publish: # tylko gałąź wydaj-vX i tylko po udanych próbach na Windowsie
+    needs: windows
+    if: startsWith(github.ref, 'refs/heads/wydaj-v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: windows, path: dist }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$(sed -n 's/^#define VERSION L"\(.*\)"/\1/p' src/ipc.h)"
+          [[ "$GITHUB_REF_NAME" == "wydaj-$tag" ]]
+          if gh release view "$tag" >/dev/null 2>&1; then echo 'Wydanie już istnieje'; exit 1; fi
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          gh release create "$tag" --target "$GITHUB_SHA" --draft --title "Kontrola rodzicielska by Paker $tag" --notes-file RELEASE.md dist/ParentalControl-Setup.exe dist/SHA256SUMS.txt
+          gh release edit "$tag" --draft=false --latest
