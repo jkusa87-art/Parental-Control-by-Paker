@@ -1,0 +1,119 @@
+Die Zeit für heute ist um.
+Heute kein Zeitlimit.
+Deine Eltern sehen Zeit und Programmnamen.
+Restzeit:
+Heutige Zeit
+Zeit ist um
+Kein Zeitlimit
+Deine Eltern haben den Computer gerade gesperrt.
+Um diese Uhrzeit hat der Computer Pause.
+Die heutige Zeit ist aufgebraucht.
+Speichere deine Arbeit – gleich kommt der Anmeldebildschirm.
+Komm zum Ende und speichere deine Arbeit.
+So viel hast du heute. Deine Eltern sehen Zeit und genutzte Programme.
+Programm geschlossen
+ist heute nicht verfügbar.
+Computerzeit
+Kindersicherung by Paker
+Falsche PIN.
+Zu viele Versuche. Erneut versuchen in
+Die PIN muss mindestens 4 Zeichen haben.
+Das ist ein Administratorkonto. Das Kind könnte das Programm abschalten, daher sind nur Standardkonten möglich.
+Der Befehl ist fehlgeschlagen.
+Der Programmdienst antwortet nicht. Starten Sie den Computer neu.
+Entsperren
+Jetzt sperren
+Gesperrt
+pro Tag
+Die Endzeit muss nach der Startzeit liegen:
+Bitte korrigieren Sie diese Adressen:
+Legen Sie für das Kind ein eigenes Windows-Standardkonto an.
+Dieses Konto wird nicht überwacht, daher wirken die Sperren nicht.\n\nJetzt einschalten?
+Gespeichert. Gilt ab sofort.
+Änderungen speichern?
+Die PINs stimmen nicht überein.
+– Administrator
+Dieses Programm kann nicht gesperrt werden.
+Eltern-PIN festlegen
+Eltern-PIN eingeben
+Mindestens 4 Zeichen. Das Kind sollte sie nicht kennen.
+Dieser Bereich ist nur für Eltern.
+PIN wiederholen
+Kindersicherung
+Kinderkonto:
+Dienst nicht erreichbar
+Nicht überwacht
+Kein Limit
+Heute übrig
+Heute
+Dieses Konto hat keine Einschränkungen. Schalten Sie die Überwachung unter „Zeit“ ein.
+Genutzt:
+Limit:
+keins
+Uhrzeit:
+Von Ihnen gesperrt.
+Außerhalb der erlaubten Zeiten.
+Tageslimit aufgebraucht.
+Heutige Zeit ändern
+Zusätzliche Zeit gilt auch außerhalb der erlaubten Uhrzeiten, genau so lange wie angegeben.
+„Jetzt sperren“ führt zum Anmeldebildschirm. Offene Programme bleiben erhalten.
+Von
+Bis
+Tageslimit
+Administratorkonten können nicht überwacht werden.
+Spiel oder Programm
+Regel
+Aus der Liste wählen, Namen der .exe-Datei eingeben oder Datei suchen.
+Gesperrte Websites
+Eine pro Zeile, z. B. tiktok.com. Gilt auch für Unterseiten und m.tiktok.com.
+Der 18+-Filter ist aus: Ein anderes Programm (z. B. Ochrona AI oder ein VPN) steuert bereits DNS. Dort ausschalten.
+Nur aktiv, solange das Kind angemeldet ist. Offene Browser einmal neu starten.
+Zeit im Vordergrund. Der Bericht bleibt auf diesem Computer, und das Kind weiß, dass Sie ihn sehen.
+Noch keine Daten.
+PIN ändern
+Aktuelle PIN
+Neue PIN
+Neue PIN wiederholen
+PIN vergessen? Als Administrator starten und eine neue festlegen.
+Bevor Sie beginnen
+Das Kind braucht ein eigenes Windows-Standardkonto, das Elternkonto ein Passwort. Sonst lassen sich die Limits umgehen.
+Hinzugefügt:
+Abgezogen:
+PIN geändert.
+Heute
+Zeit
+Spiele, Programme
+Websites
+Bericht
+Einstellungen
+Speichern
+Zeit und Sperren für dieses Konto überwachen
+Kinderkonto anlegen…
+Gar nicht
+Montag für alle Tage
+Hinzufügen
+Auswahl entfernen
+Inhalte ab 18, Gewalt und Drogen (Kinderfilter von DNS4EU)
+KI-Chats: ChatGPT, Claude, Gemini, Copilot, Character.AI und ähnliche
+Programm
+Feedback senden
+Website
+PIN festlegen
+Bereich öffnen
+Der Programmdienst läuft nicht. Starten Sie den Computer neu; hilft das nicht, installieren Sie das Programm erneut.
+Das Programm läuft als Administrator. Neue PIN festlegen?\n\nWählen Sie Nein, wenn Sie die aktuelle PIN kennen.
+Setzt die von den Eltern festgelegten Regeln für Zeit, Programme und Websites durch.
+Montag
+Dienstag
+Mittwoch
+Donnerstag
+Freitag
+Samstag
+Sonntag
+Design
+Sprache
+System
+Hell
+Dunkel
+Systemsprache
+Auf PakerSoft.com ansehen

@@ -1,0 +1,119 @@
+Il tempo di oggi è finito.
+Oggi nessun limite di tempo.
+I genitori vedono il tempo e i programmi.
+Tempo rimasto:
+Tempo di oggi
+Tempo scaduto
+Nessun limite di tempo
+I tuoi genitori hanno bloccato il computer.
+A quest’ora il computer è in pausa.
+Il tempo di oggi è stato usato.
+Salva il lavoro: tra poco la schermata di accesso.
+Finisci e salva il tuo lavoro.
+È il tuo tempo di oggi. I genitori vedono il tempo e i programmi usati.
+Programma chiuso
+oggi non è disponibile.
+Tempo al computer
+Controllo parentale by Paker
+PIN errato.
+Troppi tentativi. Riprova tra
+Il PIN deve avere almeno 4 caratteri.
+È un account amministratore. Il bambino potrebbe disattivare il programma, quindi si gestiscono solo account standard.
+Comando non riuscito.
+Il servizio del programma non risponde. Riavvia il computer.
+Sblocca
+Blocca ora
+Bloccato
+al giorno
+L’ora di fine deve essere dopo l’inizio:
+Correggi questi indirizzi:
+Crea per il bambino un account Windows standard separato.
+Questo account non è gestito, i blocchi non funzioneranno.\n\nAttivare ora?
+Salvato. Attivo da subito.
+Salvare le modifiche?
+I PIN non coincidono.
+– amministratore
+Questo programma non può essere bloccato.
+Imposta il PIN genitore
+Inserisci il PIN genitore
+Almeno 4 caratteri. Il bambino non deve conoscerlo.
+Questo pannello è solo per i genitori.
+Ripeti il PIN
+Controllo parentale
+Account figlio:
+Servizio non disponibile
+Non gestito
+Nessun limite
+Rimasto oggi
+Oggi
+Questo account non ha restrizioni. Attiva la gestione nella scheda Tempo.
+Usato:
+Limite:
+nessuno
+Orario:
+Bloccato da te.
+Fuori dall’orario consentito.
+Limite giornaliero esaurito.
+Modifica il tempo di oggi
+Il tempo aggiunto vale anche fuori orario, esattamente per quanto aggiungi.
+«Blocca ora» torna alla schermata di accesso. I programmi restano aperti.
+Dalle
+Alle
+Limite giornaliero
+Gli account amministratore non possono essere gestiti.
+Gioco o programma
+Regola
+Scegli dall’elenco, scrivi il nome del file .exe o cercalo.
+Siti bloccati
+Uno per riga, es. tiktok.com. Include sottopagine e m.tiktok.com.
+Il filtro 18+ non è attivo: un altro programma (Ochrona AI o una VPN) gestisce già il DNS. Disattivalo lì.
+Attivo solo quando il bambino è connesso. Riavvia una volta il browser aperto.
+Tempo in primo piano. Il rapporto resta su questo computer e il bambino sa che lo vedi.
+Ancora nessun dato.
+Cambia PIN
+PIN attuale
+Nuovo PIN
+Ripeti il nuovo PIN
+PIN dimenticato? Avvia il pannello come amministratore per impostarne uno nuovo.
+Prima di iniziare
+Il bambino deve avere un proprio account Windows standard e l’account del genitore una password, altrimenti i limiti si aggirano.
+Aggiunto:
+Tolto:
+PIN cambiato.
+Oggi
+Tempo
+Giochi e programmi
+Siti web
+Rapporto
+Impostazioni
+Salva
+Gestisci tempo e blocchi su questo account
+Aggiungi account figlio…
+Mai
+Lunedì per tutti i giorni
+Aggiungi
+Rimuovi selezionato
+Contenuti per adulti, violenza e droga (filtro bambini DNS4EU)
+Chat IA: ChatGPT, Claude, Gemini, Copilot, Character.AI e simili
+Programma
+Invia un parere
+Sito web
+Imposta PIN
+Apri pannello
+Il servizio del programma non è attivo. Riavvia il computer; se non basta, reinstalla il programma.
+Il pannello è avviato come amministratore. Impostare un nuovo PIN?\n\nScegli No se ricordi quello attuale.
+Applica le regole su tempo, programmi e siti impostate dai genitori.
+Lunedì
+Martedì
+Mercoledì
+Giovedì
+Venerdì
+Sabato
+Domenica
+Tema
+Lingua
+Sistema
+Chiaro
+Scuro
+Lingua di sistema
+Vedi su PakerSoft.com

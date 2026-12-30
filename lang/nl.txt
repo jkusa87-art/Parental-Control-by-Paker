@@ -1,0 +1,119 @@
+De tijd voor vandaag is op.
+Vandaag geen tijdslimiet.
+Je ouders zien de tijd en programmanamen.
+Nog over:
+Tijd van vandaag
+De tijd is op
+Geen tijdslimiet
+Je ouders hebben de computer nu vergrendeld.
+Op dit uur heeft de computer pauze.
+De tijd van vandaag is gebruikt.
+Sla je werk op – zo verschijnt het aanmeldscherm.
+Rond af en sla je werk op.
+Dit is je tijd voor vandaag. Je ouders zien de tijd en gebruikte programma’s.
+Programma gesloten
+is vandaag niet beschikbaar.
+Computertijd
+Ouderlijk toezicht by Paker
+Onjuiste pincode.
+Te veel pogingen. Probeer opnieuw over
+De pincode moet minstens 4 tekens hebben.
+Dit is een beheerdersaccount. Het kind kan het programma uitzetten, daarom werken alleen standaardaccounts.
+De opdracht is mislukt.
+De service van het programma reageert niet. Start de computer opnieuw op.
+Ontgrendelen
+Nu vergrendelen
+Geblokkeerd
+per dag
+De eindtijd moet later zijn dan de begintijd:
+Corrigeer deze adressen:
+Maak voor het kind een apart standaardaccount in Windows.
+Dit account wordt niet beheerd, dus blokkades werken niet.\n\nNu inschakelen?
+Opgeslagen. Werkt direct.
+Wijzigingen opslaan?
+De pincodes zijn verschillend.
+– beheerder
+Dit programma kan niet worden geblokkeerd.
+Stel de ouderpincode in
+Voer de ouderpincode in
+Minstens 4 tekens. Het kind mag hem niet kennen.
+Dit paneel is alleen voor ouders.
+Herhaal de pincode
+Ouderlijk toezicht
+Kindaccount:
+Service niet bereikbaar
+Niet beheerd
+Geen limiet
+Vandaag over
+Vandaag
+Dit account heeft geen beperkingen. Zet beheer aan op het tabblad Tijd.
+Gebruikt:
+Limiet:
+geen
+Uren:
+Door jou vergrendeld.
+Buiten de toegestane uren.
+Daglimiet bereikt.
+Tijd van vandaag wijzigen
+Extra tijd geldt ook buiten de uren, precies zo lang als je toevoegt.
+“Nu vergrendelen” gaat naar het aanmeldscherm. Programma’s blijven open.
+Van
+Tot
+Daglimiet
+Beheerdersaccounts kunnen niet worden beheerd.
+Spel of programma
+Regel
+Kies uit de lijst, typ de naam van het .exe-bestand of blader.
+Geblokkeerde sites
+Eén per regel, bijv. tiktok.com. Ook subpagina’s en m.tiktok.com.
+Het 18+-filter staat uit: een ander programma (Ochrona AI of een VPN) beheert DNS al. Zet het daar uit.
+Alleen actief als het kind is aangemeld. Start een geopende browser één keer opnieuw.
+Tijd op de voorgrond. Het rapport blijft op deze computer en het kind weet dat je het ziet.
+Nog niets vastgelegd.
+Pincode wijzigen
+Huidige pincode
+Nieuwe pincode
+Herhaal nieuwe code
+Pincode vergeten? Start het paneel als beheerder om een nieuwe in te stellen.
+Voordat je begint
+Het kind heeft een eigen standaardaccount in Windows nodig en het ouderaccount een wachtwoord. Anders zijn de limieten te omzeilen.
+Toegevoegd:
+Afgetrokken:
+Pincode gewijzigd.
+Vandaag
+Tijd
+Games, programma’s
+Websites
+Rapport
+Instellingen
+Opslaan
+Tijd en blokkades op dit account beheren
+Kindaccount toevoegen…
+Helemaal niet
+Maandag voor alle dagen
+Toevoegen
+Selectie verwijderen
+Inhoud voor volwassenen, geweld en drugs (kinderfilter DNS4EU)
+AI-chats: ChatGPT, Claude, Gemini, Copilot, Character.AI en dergelijke
+Programma
+Feedback sturen
+Website
+Pincode instellen
+Paneel openen
+De service van het programma werkt niet. Start de computer opnieuw op; helpt dat niet, installeer het programma dan opnieuw.
+Het paneel draait als beheerder. Een nieuwe pincode instellen?\n\nKies Nee als je de huidige nog weet.
+Handhaaft de regels voor tijd, programma’s en sites die de ouder heeft ingesteld.
+Maandag
+Dinsdag
+Woensdag
+Donderdag
+Vrijdag
+Zaterdag
+Zondag
+Thema
+Taal
+Systeem
+Licht
+Donker
+Systeemtaal
+Bekijk op PakerSoft.com

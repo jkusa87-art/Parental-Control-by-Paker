@@ -4,7 +4,7 @@ cd "$(dirname "$0")/../build"; export WINEDEBUG=-all; O=$1; mkdir -p $O
 rm -rf "$(find $WINEPREFIX -type d -name paker-pc-test | head -1)"
 (wine ParentalControl-test.exe /service >/dev/null 2>&1 &); sleep 5
 (wine ParentalControl-test.exe >/dev/null 2>&1 &); sleep 5
-W=$(xdotool search --name "Kontrola rodz|Parental Control" | tail -1); xdotool windowactivate $W; sleep 1
+W=$(xdotool search --name "by Paker" | tail -1); xdotool windowactivate $W; sleep 1
 s() { sleep 0.7; import -window $W $O/$1.png; }
 k() { xdotool mousemove --window $W $1 $2 click 1; sleep 0.8; }
 s 0-pin; k 400 216; xdotool type 1234; k 400 286; xdotool type 1234; s 0-pin2; k 430 337; s 1-czas

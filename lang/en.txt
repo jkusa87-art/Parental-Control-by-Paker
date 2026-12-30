@@ -1,0 +1,119 @@
+Today's time is up.
+No time limit today.
+Your parent can see time and app names.
+Time left:
+Today's time
+Time is up
+No time limit
+Your parent has paused this computer.
+The computer is resting at this hour.
+Today's time has been used.
+Save your work – returning to sign-in shortly.
+Finish up and save your work.
+That is for today. Your parent can see time and the apps you use.
+App closed
+is not available today.
+Computer time
+Parental Control by Paker
+Wrong PIN.
+Too many attempts. Try again in
+The PIN must have at least 4 characters.
+This is an administrator account. The child could turn the program off, so only standard accounts can be managed.
+The command failed.
+The program's service is not responding. Restart the computer.
+Unlock
+Lock now
+Blocked
+a day
+The end time must be later than the start:
+Please correct these addresses:
+Create a separate standard Windows account for the child.
+This account is not managed, so the blocks will not work.\n\nTurn it on now?
+Saved. In effect now.
+Save changes?
+The PINs do not match.
+– administrator
+This program cannot be blocked.
+Set the parent PIN
+Enter the parent PIN
+At least 4 characters. Keep it from the child.
+This panel is for the parent only.
+Repeat the PIN
+Parental Control
+Child's account:
+Service unavailable
+Not managed
+No limit
+Left today
+Today
+This account has no restrictions. Turn management on in the Time tab.
+Used:
+Limit:
+none
+Hours:
+Locked by you.
+Outside allowed hours.
+Daily limit used up.
+Change today's time
+Added time also works after hours, for exactly as long as you add.
+Lock now returns to the sign-in screen. Open programs are kept.
+From
+To
+Daily limit
+Administrator accounts cannot be managed.
+Game or program
+Rule
+Pick from the list, type the .exe file name, or browse for it.
+Blocked websites
+One per line, e.g. tiktok.com. Subpages and addresses like m.tiktok.com are included.
+The 18+ filter is off: another program (e.g. AI Security site blocking or a VPN) already controls DNS. Turn it off there.
+Active only while the child is signed in. An open browser must be restarted once.
+Time in the foreground. The report stays on this computer and the child knows you can see it.
+Nothing recorded yet.
+Change PIN
+Current PIN
+New PIN
+Repeat new PIN
+Forgot the PIN? Run the panel as administrator to set a new one.
+Before you start
+The child needs their own standard Windows account, and the parent account needs a password. Otherwise limits can be bypassed.
+Added
+Removed
+PIN changed.
+Today
+Time
+Games and apps
+Websites
+Report
+Settings
+Save
+Manage time and blocks on this account
+Add a child account…
+None at all
+Use Monday for all days
+Add
+Remove selected
+Adult content, violence and drugs (DNS4EU child filter)
+AI chats: ChatGPT, Claude, Gemini, Copilot, Character.AI and similar
+Program
+Send feedback
+Website
+Set PIN
+Open panel
+The program's service is not running. Restart the computer; if that does not help, reinstall the program.
+The panel is running as administrator. Set a new PIN?\n\nChoose No if you remember the current one.
+Enforces the time, app and website rules set by the parent.
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday
+Sunday
+Theme
+Language
+System
+Light
+Dark
+System language
+See on PakerSoft.com

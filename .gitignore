@@ -4,3 +4,4 @@ installer/*.exe
 installer/icon.ico
 dist/
 tools-ci/
+src/lang.inc

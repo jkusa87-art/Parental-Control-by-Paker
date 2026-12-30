@@ -9,5 +9,6 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     if (m == L"/agent") return agentMain();
     if (m == L"/install") return installService();
     if (m == L"/uninstall") return uninstallService();
+    if (m == L"/ekrany" && n == 4) return panelMain(false, a[2], a[3]);
     return panelMain(m == L"/setup");
 }

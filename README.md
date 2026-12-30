@@ -1,4 +1,4 @@
-# Kontrola rodzicielska by Paker 0.1.0 (wersja testowa)
+# Kontrola rodzicielska by Paker 0.1.1 (wersja testowa)
 
 Darmowe limity czasu, blokada gier i stron na komputerze dziecka. Windows 10 i 11 (64-bit), bez konta i bez serwera: wszystko zostaje na komputerze.
 
@@ -7,6 +7,7 @@ Darmowe limity czasu, blokada gier i stron na komputerze dziecka. Windows 10 i 1
 - **Gry i programy:** blokada albo dzienny limit. Zmiana nazwy pliku zwykle nie pomaga jej obejść.
 - **Strony:** własna lista, czaty AI, filtr dla dzieci DNS4EU. Tylko gdy dziecko jest zalogowane.
 - **Raport:** czas programów z ostatnich 30 dni.
+- **14 języków**, jasny i ciemny motyw.
 - **PIN rodzica:** zapisany jako skrót PBKDF2, z blokadą po 5 złych próbach.
 
 ## Wymagania

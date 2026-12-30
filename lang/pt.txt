@@ -1,0 +1,119 @@
+O tempo de hoje acabou.
+Hoje sem limite de tempo.
+Seus pais veem o tempo e os programas.
+Tempo restante:
+Tempo de hoje
+O tempo acabou
+Sem limite de tempo
+Seus pais bloquearam o computador agora.
+Neste horário o computador descansa.
+O tempo de hoje já foi usado.
+Salve seu trabalho: a tela de login virá em instantes.
+Termine e salve seu trabalho.
+É o seu tempo de hoje. Seus pais veem o tempo e os programas usados.
+Programa fechado
+não está disponível hoje.
+Tempo no computador
+Controle parental by Paker
+PIN incorreto.
+Muitas tentativas. Tente de novo em
+O PIN deve ter pelo menos 4 caracteres.
+Esta é uma conta de administrador. A criança poderia desligar o programa, por isso só contas padrão são controladas.
+O comando falhou.
+O serviço do programa não responde. Reinicie o computador.
+Desbloquear
+Bloquear agora
+Bloqueado
+por dia
+A hora final deve ser depois da inicial:
+Corrija estes endereços:
+Crie para a criança uma conta padrão separada no Windows.
+Esta conta não está sendo controlada, os bloqueios não vão funcionar.\n\nAtivar agora?
+Salvo. Já está valendo.
+Salvar as alterações?
+Os PINs são diferentes.
+– administrador
+Este programa não pode ser bloqueado.
+Defina o PIN dos pais
+Digite o PIN dos pais
+Pelo menos 4 caracteres. A criança não deve saber.
+Este painel é só para os pais.
+Repita o PIN
+Controle parental
+Conta infantil:
+Serviço indisponível
+Sem controle
+Sem limite
+Resta hoje
+Hoje
+Esta conta não tem restrições. Ative o controle na aba Tempo.
+Usado:
+Limite:
+nenhum
+Horário:
+Bloqueado por você.
+Fora do horário permitido.
+Limite diário esgotado.
+Alterar o tempo de hoje
+O tempo adicionado também vale fora do horário, exatamente o quanto você adicionar.
+“Bloquear agora” volta à tela de login. Os programas continuam abertos.
+De
+Até
+Limite diário
+Contas de administrador não podem ser controladas.
+Jogo ou programa
+Regra
+Escolha na lista, digite o nome do arquivo .exe ou procure-o.
+Sites bloqueados
+Um por linha, ex.: tiktok.com. Inclui subpáginas e m.tiktok.com.
+O filtro 18+ não funciona: outro programa (Ochrona AI ou uma VPN) já controla o DNS. Desative-o lá.
+Só funciona com a criança conectada. Reinicie uma vez o navegador aberto.
+Tempo em primeiro plano. O relatório fica neste computador e a criança sabe que você o vê.
+Ainda não há dados.
+Alterar PIN
+PIN atual
+Novo PIN
+Repita o novo PIN
+Esqueceu o PIN? Execute o painel como administrador para definir outro.
+Antes de começar
+A criança precisa de uma conta padrão própria no Windows e a conta dos pais, de uma senha. Senão os limites podem ser burlados.
+Adicionado:
+Retirado:
+PIN alterado.
+Hoje
+Tempo
+Jogos e programas
+Sites
+Relatório
+Configurações
+Salvar
+Controlar tempo e bloqueios nesta conta
+Adicionar conta infantil…
+Nada
+Segunda para todos os dias
+Adicionar
+Remover selecionado
+Conteúdo adulto, violência e drogas (filtro infantil DNS4EU)
+Chats de IA: ChatGPT, Claude, Gemini, Copilot, Character.AI e similares
+Programa
+Enviar opinião
+Site
+Definir PIN
+Abrir painel
+O serviço do programa não está funcionando. Reinicie o computador; se não ajudar, instale o programa de novo.
+O painel está aberto como administrador. Definir um novo PIN?\n\nEscolha Não se você lembra o atual.
+Aplica as regras de tempo, programas e sites definidas pelos pais.
+Segunda-feira
+Terça-feira
+Quarta-feira
+Quinta-feira
+Sexta-feira
+Sábado
+Domingo
+Tema
+Idioma
+Sistema
+Claro
+Escuro
+Idioma do sistema
+Ver em PakerSoft.com

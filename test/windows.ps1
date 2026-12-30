@@ -1,7 +1,7 @@
 # Próba na prawdziwym Windowsie (GitHub). Dziecko to prawdziwe zwykłe konto, zalogowane przez Pulpit zdalny do tego samego komputera.
 $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force win | Out-Null
-$setup = (Resolve-Path dist\ParentalControl-Setup.exe).Path
+$setup = (Resolve-Path dist\ParentalControl-Windows.exe).Path
 $pub = 'C:\Users\Public\kr'; New-Item -ItemType Directory -Force $pub | Out-Null; Copy-Item tools-ci\* $pub
 $client = "$pub\client.exe"; $data = "$env:ProgramData\Paker Parental Control"; $svc = 'PakerParentalControl'
 $nrpt = 'HKLM:\SYSTEM\CurrentControlSet\Services\Dnscache\Parameters\DnsPolicyConfig'
@@ -87,6 +87,14 @@ Ask SET 2468 $kid "on=1\n$days\nai=1\nsite=tiktok.com\napp=0,gra.exe" | Out-Null
 # ── czas ──
 $t1 = [int]((Ask INFO 2468 $kid) -split "`n")[5]; Start-Sleep 20; $t2 = [int]((Ask INFO 2468 $kid) -split "`n")[5]
 Check 'czas liczony' (($t2 - $t1) -ge 15 -and ($t2 - $t1) -le 27) "$t1 -> $t2"
+foreach ($v in 'light-pl', 'dark-pl', 'light-de', 'dark-ru', 'light-zh', 'light-fr') {
+  $t, $l = $v -split '-'; New-Item 'HKCU:\Software\Paker\ParentalControl' -Force | Out-Null
+  Set-ItemProperty 'HKCU:\Software\Paker\ParentalControl' Theme $t; Set-ItemProperty 'HKCU:\Software\Paker\ParentalControl' Lang $l
+  New-Item -ItemType Directory -Force "win\$v" | Out-Null
+  $x = Start-Process "$env:ProgramFiles\Parental Control by Paker\ParentalControl.exe" "/ekrany `"$PWD\win\$v`" 2468" -PassThru; $x.WaitForExit(30000) | Out-Null
+  if (-not $x.HasExited) { $x.Kill() }
+  Check "panel $v" ((Get-ChildItem "win\$v\*.bmp").Count -eq 7)
+}
 Shot 'dziecko'; Copy-Item "$data\log.txt" win\
 Ask ADD 2468 $kid -60 | Out-Null
 Start-Sleep 5; Shot 'koniec-czasu'
@@ -102,9 +110,11 @@ Start-Sleep 3; $g = Ask GET 2468 $kid; Check 'PIN i zasady zostały' ($g -match 
 Copy-Item "$data\log.txt" win\ -ErrorAction SilentlyContinue
 
 # ── odinstalowanie ──
+$w = New-Object -ComObject WScript.Shell; foreach ($n in 'Nasz', 'Obcy') { $k = $w.CreateShortcut("$env:PUBLIC\Desktop\$n.lnk"); $k.TargetPath = if ($n -eq 'Nasz') { "$env:ProgramFiles\Parental Control by Paker\ParentalControl.exe" } else { "$env:windir\notepad.exe" }; $k.Save() }
 $exe = "$env:ProgramFiles\Parental Control by Paker\Odinstaluj.exe"; Start-Process $exe /S -Wait
 Check 'usługa usunięta' (Wait-For { -not (Get-Service $svc -ErrorAction SilentlyContinue) } 40)
 Start-Sleep 5; Check 'pliki usunięte' (-not (Test-Path (Split-Path $exe)) -and -not (Test-Path $data))
+Check 'skróty: nasz usunięty, obcy został' (-not (Test-Path "$env:PUBLIC\Desktop\Nasz.lnk") -and (Test-Path "$env:PUBLIC\Desktop\Obcy.lnk") -and -not (Get-ChildItem "$env:ProgramData\Microsoft\Windows\Start Menu\Programs" -Filter '*by Paker.lnk'))
 Check 'reguły stron usunięte' (-not (Test-Path $nrpt\*50414b4552*)); Check 'strony działają po usunięciu' (Dns tiktok.com)
 Check 'zasady przeglądarek cofnięte' (-not (Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Google\Chrome' DnsOverHttpsMode -ErrorAction SilentlyContinue))
 Get-Process mstsc -ErrorAction SilentlyContinue | Stop-Process -Force

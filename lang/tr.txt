@@ -1,0 +1,119 @@
+Bugünkü süre bitti.
+Bugün süre sınırı yok.
+Ailen süreyi ve uygulama adlarını görebilir.
+Kalan:
+Bugünkü süre
+Süre bitti
+Süre sınırı yok
+Ailen bilgisayarı şu an kilitledi.
+Bu saatte bilgisayar dinleniyor.
+Bugünkü süre kullanıldı.
+Çalışmanı kaydet – birazdan oturum açma ekranı gelecek.
+İşini bitir ve çalışmanı kaydet.
+Bugünkü süren bu kadar. Ailen süreyi ve kullandığın uygulamaları görebilir.
+Uygulama kapatıldı
+bugün kullanılamıyor.
+Bilgisayar süresi
+Ebeveyn Denetimi by Paker
+Yanlış PIN.
+Çok fazla deneme. Şu kadar sonra tekrar deneyin:
+PIN en az 4 karakter olmalıdır.
+Bu bir yönetici hesabı. Çocuk programı kapatabilir, bu yüzden yalnızca standart hesaplar yönetilir.
+Komut başarısız oldu.
+Programın hizmeti yanıt vermiyor. Bilgisayarı yeniden başlatın.
+Kilidi aç
+Şimdi kilitle
+Engelli
+günlük
+Bitiş saati başlangıçtan sonra olmalıdır:
+Lütfen bu adresleri düzeltin:
+Çocuk için ayrı bir standart Windows hesabı oluşturun.
+Bu hesap yönetilmiyor, engeller çalışmaz.\n\nŞimdi açılsın mı?
+Kaydedildi. Hemen geçerli.
+Değişiklikler kaydedilsin mi?
+PIN’ler eşleşmiyor.
+– yönetici
+Bu program engellenemez.
+Ebeveyn PIN’i belirleyin
+Ebeveyn PIN’ini girin
+En az 4 karakter. Çocuk bilmemeli.
+Bu panel yalnızca ebeveyn içindir.
+PIN’i tekrarlayın
+Ebeveyn Denetimi
+Çocuk hesabı:
+Hizmete ulaşılamıyor
+Yönetilmiyor
+Sınır yok
+Bugün kalan
+Bugün
+Bu hesapta kısıtlama yok. Yönetimi Süre sekmesinden açın.
+Kullanılan:
+Sınır:
+yok
+Saatler:
+Siz kilitlediniz.
+İzin verilen saatlerin dışında.
+Günlük sınır doldu.
+Bugünkü süreyi değiştir
+Eklenen süre, izin verilen saatlerin dışında da tam eklediğiniz kadar geçerlidir.
+“Şimdi kilitle” oturum açma ekranına döner. Programlar açık kalır.
+Başlangıç
+Bitiş
+Günlük sınır
+Yönetici hesapları yönetilemez.
+Oyun veya program
+Kural
+Listeden seçin, .exe dosya adını yazın ya da dosyayı bulun.
+Engellenen siteler
+Her satıra bir tane, örn. tiktok.com. Alt sayfalar ve m.tiktok.com dahildir.
+18+ filtresi kapalı: DNS’i başka bir program (Ochrona AI veya VPN) yönetiyor. Oradan kapatın.
+Yalnızca çocuk oturum açtığında etkindir. Açık tarayıcıyı bir kez yeniden başlatın.
+Ön plandaki süre. Rapor bu bilgisayarda kalır ve çocuk gördüğünüzü bilir.
+Henüz kayıt yok.
+PIN’i değiştir
+Mevcut PIN
+Yeni PIN
+Yeni PIN tekrar
+PIN’i mi unuttunuz? Paneli yönetici olarak çalıştırıp yenisini belirleyin.
+Başlamadan önce
+Çocuğun kendi standart Windows hesabı, ebeveyn hesabının ise parolası olmalı. Yoksa sınırlar aşılabilir.
+Eklendi:
+Çıkarıldı:
+PIN değiştirildi.
+Bugün
+Süre
+Oyun ve programlar
+Siteler
+Rapor
+Ayarlar
+Kaydet
+Bu hesapta süreyi ve engelleri yönet
+Çocuk hesabı ekle…
+Hiç
+Tüm günler pazartesi gibi
+Ekle
+Seçileni kaldır
+Yetişkin içeriği, şiddet ve uyuşturucu (DNS4EU çocuk filtresi)
+Yapay zekâ sohbetleri: ChatGPT, Claude, Gemini, Copilot, Character.AI vb.
+Program
+Görüş gönder
+Web sitesi
+PIN belirle
+Paneli aç
+Programın hizmeti çalışmıyor. Bilgisayarı yeniden başlatın; yardımcı olmazsa programı yeniden kurun.
+Panel yönetici olarak çalışıyor. Yeni PIN belirlensin mi?\n\nMevcut PIN’i hatırlıyorsanız Hayır’ı seçin.
+Ebeveynin belirlediği süre, program ve site kurallarını uygular.
+Pazartesi
+Salı
+Çarşamba
+Perşembe
+Cuma
+Cumartesi
+Pazar
+Tema
+Dil
+Sistem
+Açık
+Koyu
+Sistem dili
+PakerSoft.com’da gör

@@ -7,7 +7,7 @@
 #define PIPE_NAME L"\\\\.\\pipe\\PakerParentalControl"
 #endif
 #define SERVICE_NAME L"PakerParentalControl"
-#define VERSION L"0.1.0"
+#define VERSION L"0.1.1"
 std::wstring wide(const std::string &s);
 std::string utf8(const std::wstring &w);
 bool ask(const std::string &request, std::string &answer);     // false = usługa nie odpowiada
@@ -15,7 +15,11 @@ int serviceMain();                                             // ParentalContro
 int installService();
 int uninstallService();
 int agentMain();                                               // okno dziecka: /agent
-int panelMain(bool firstRun);                                  // okno rodzica
+int panelMain(bool firstRun, const std::wstring &dir = L"", const std::wstring &code = L"");                                  // okno rodzica
 std::wstring selfPath();
-bool polish();
-#define TR(pl, en) (polish() ? L##pl : L##en)
+int language();                                               // 0 pl, 1 en, dalej kolejność z tools/lang.py; brak języka systemu = angielski
+const char *langCode();
+std::wstring setting(const wchar_t *name);                      // HKCU\Software\Paker\ParentalControl
+void setSetting(const wchar_t *name, const std::wstring &v);
+const wchar_t *tr(const wchar_t *pl, const wchar_t *en);
+#define TR(pl, en) tr(L##pl, L##en)

@@ -1,0 +1,119 @@
+Dnešný čas vypršal.
+Dnes bez časového limitu.
+Rodičia vidia čas a názvy programov.
+Zostáva:
+Dnešný čas
+Čas vypršal
+Bez časového limitu
+Rodičia teraz počítač zamkli.
+V tomto čase má počítač prestávku.
+Dnešný čas je vyčerpaný.
+Ulož si prácu – o chvíľu prihlasovacia obrazovka.
+Dokonči, čo robíš, a ulož si prácu.
+Toľko máš na dnes. Rodičia vidia čas a používané programy.
+Program zatvorený
+dnes nie je k dispozícii.
+Čas pri počítači
+Rodičovská kontrola by Paker
+Nesprávny PIN.
+Príliš veľa pokusov. Skúste to znova o
+PIN musí mať aspoň 4 znaky.
+Toto je účet správcu. Dieťa by mohlo program vypnúť, preto strážime len štandardné účty.
+Príkaz sa nepodaril.
+Služba programu neodpovedá. Reštartujte počítač.
+Odomknúť
+Zamknúť hneď
+Blokované
+denne
+Čas „do“ musí byť neskôr ako „od“:
+Opravte tieto adresy:
+Vytvorte dieťaťu samostatný štandardný účet Windows.
+Tento účet sa nestráži, blokovanie nebude fungovať.\n\nZapnúť teraz?
+Uložené. Platí ihneď.
+Uložiť zmeny?
+PIN-y sa nezhodujú.
+– správca
+Tento program nemožno zablokovať.
+Nastavte rodičovský PIN
+Zadajte rodičovský PIN
+Aspoň 4 znaky. Dieťa by ho nemalo poznať.
+Tento panel je len pre rodičov.
+Zopakujte PIN
+Rodičovská kontrola
+Účet dieťaťa:
+Služba nie je dostupná
+Nestráži sa
+Bez limitu
+Dnes zostáva
+Dnes
+Tento účet nemá žiadne obmedzenia. Stráženie zapnete na karte Čas.
+Využité:
+Limit:
+žiadny
+Hodiny:
+Zamknuté vami.
+Mimo povolených hodín.
+Denný limit vyčerpaný.
+Zmeniť dnešný čas
+Pridaný čas platí aj mimo povolených hodín, presne toľko, koľko pridáte.
+„Zamknúť hneď“ vráti prihlasovaciu obrazovku. Programy zostanú otvorené.
+Od
+Do
+Denný limit
+Účty správcu nemožno strážiť.
+Hra alebo program
+Pravidlo
+Vyberte zo zoznamu, napíšte názov súboru .exe alebo ho nájdite.
+Blokované weby
+Jeden na riadok, napr. tiktok.com. Vrátane podstránok a m.tiktok.com.
+Filter 18+ nefunguje: DNS už riadi iný program (Ochrona AI alebo VPN). Vypnite ho tam.
+Funguje, len keď je dieťa prihlásené. Otvorený prehliadač raz reštartujte.
+Čas v popredí. Prehľad zostáva v tomto počítači a dieťa vie, že ho vidíte.
+Zatiaľ nič nezaznamenané.
+Zmeniť PIN
+Súčasný PIN
+Nový PIN
+Zopakujte nový PIN
+Zabudli ste PIN? Spustite panel ako správca a nastavte nový.
+Skôr než začnete
+Dieťa potrebuje vlastný štandardný účet Windows a účet rodiča heslo. Inak sa limity dajú obísť.
+Pridané:
+Ubrané:
+PIN zmenený.
+Dnes
+Čas
+Hry a programy
+Weby
+Prehľad
+Nastavenia
+Uložiť
+Strážiť čas a blokovanie na tomto účte
+Pridať účet dieťaťa…
+Vôbec
+Pondelok pre všetky dni
+Pridať
+Odstrániť vybrané
+Obsah pre dospelých, násilie a drogy (detský filter DNS4EU)
+AI chaty: ChatGPT, Claude, Gemini, Copilot, Character.AI a podobné
+Program
+Napísať názor
+Web programu
+Nastaviť PIN
+Otvoriť panel
+Služba programu nebeží. Reštartujte počítač; ak to nepomôže, nainštalujte program znova.
+Panel beží ako správca. Nastaviť nový PIN?\n\nZvoľte Nie, ak si súčasný pamätáte.
+Stráži pravidlá pre čas, programy a weby nastavené rodičom.
+Pondelok
+Utorok
+Streda
+Štvrtok
+Piatok
+Sobota
+Nedeľa
+Motív
+Jazyk
+Systém
+Svetlý
+Tmavý
+Jazyk systému
+Pozrieť na PakerSoft.com

@@ -3,32 +3,64 @@
 #include <commctrl.h>
 #include <commdlg.h>
 #include <shellapi.h>
+#include <dwmapi.h>
+#include <uxtheme.h>
 #include <algorithm>
 #include "ad.h"
 #include "core.h"
 #include "ipc.h"
+#include "paker-wersja.h"
 
 namespace {
 enum { P_TODAY, P_TIME, P_APPS, P_SITES, P_REPORT, P_SETTINGS, P_LOGIN, P_COUNT };
 enum { B_NAV = 100, C_USER = 120, B_SAVE, B_AD, B_ADD15, B_ADD30, B_ADD60, B_SUB15, B_LOCK, K_ON, B_COPY, C_DAY = 140, C_APP = 170, C_APPLIM, B_APPADD, B_APPDEL,
-       B_BROWSE, L_APPS, K_ADULT, K_AI, E_SITES, C_DATE, L_REPORT, E_OLD, E_NEW, E_NEW2, B_PIN, B_FEEDBACK, B_SITE, E_LOGIN, E_LOGIN2, B_LOGIN, B_ACCOUNT, M_AD = WM_APP + 1 };
-const COLORREF BG = RGB(246, 247, 249), INK = RGB(29, 29, 31), DIM = RGB(95, 99, 108), ORANGE = RGB(240, 138, 36), NAVY = RGB(30, 41, 59), RED = RGB(190, 45, 45), GREEN = RGB(22, 130, 70);
+       B_BROWSE, L_APPS, K_ADULT, K_AI, E_SITES, C_DATE, L_REPORT, E_OLD, E_NEW, E_NEW2, B_PIN, B_FEEDBACK, B_SITE, E_LOGIN, E_LOGIN2, B_LOGIN, B_ACCOUNT, C_THEME, C_LANG, M_AD = WM_APP + 1 };
+const COLORREF ORANGE = RGB(240, 138, 36), NAVY = RGB(30, 41, 59);
+COLORREF BG, INK, DIM, RED, GREEN, CARD, LINE, TRACK, FIELD; bool dark = false;
 
-HINSTANCE inst; HWND wnd, combo; HFONT font, bold, head, huge; HBRUSH bg, white; int dpi = 96, page = P_LOGIN;
+HINSTANCE inst; HWND wnd, combo; HFONT font, bold, head, huge; HBRUSH bg, white, field; int dpi = 96, page = P_LOGIN;
 std::vector<HWND> pages[P_COUNT]; std::string pin; bool firstPin = false, dirty = false, filling = false, offline = false;
 struct Account { std::string sid; std::wstring name; bool admin, on; };
 std::vector<Account> accounts; int sel = -1; Rules rules; std::vector<std::string> info; std::map<std::string, Report> history; std::wstring message; bool messageBad = false;
 HWND appList, appCombo, appLimit, siteEdit, dateCombo, reportList, days[7][3];
 int S(int v) { return MulDiv(v, dpi, 96); }
 
+const wchar_t *const CODES[] = {L"pl", L"en", L"de", L"fr", L"es", L"it", L"pt", L"nl", L"cs", L"sk", L"uk", L"ru", L"tr", L"zh"};
 struct Game { const wchar_t *name, *exe; };
 const Game GAMES[] = {{L"Fortnite", L"FortniteClient-Win64-Shipping.exe"}, {L"Roblox", L"RobloxPlayerBeta.exe"}, {L"Minecraft", L"Minecraft.Windows.exe"}, {L"Minecraft (Java)", L"javaw.exe"},
     {L"Counter-Strike 2", L"cs2.exe"}, {L"League of Legends", L"League of Legends.exe"}, {L"Valorant", L"VALORANT-Win64-Shipping.exe"}, {L"GTA V", L"GTA5.exe"},
     {L"Steam", L"steam.exe"}, {L"Epic Games", L"EpicGamesLauncher.exe"}, {L"Discord", L"Discord.exe"}, {L"TikTok", L"TikTok.exe"}};
 
+// motyw: „Jak w systemie”, jasny albo ciemny
+void pickTheme() {
+    std::wstring t = setting(L"Theme"); DWORD light = 1, n = 4;
+    RegGetValueW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", L"AppsUseLightTheme", RRF_RT_REG_DWORD, NULL, &light, &n);
+    dark = t == L"dark" || (t != L"light" && !light);
+    BG = dark ? RGB(17, 20, 27) : RGB(246, 247, 249); CARD = dark ? RGB(28, 33, 43) : RGB(255, 255, 255); FIELD = dark ? RGB(36, 42, 54) : RGB(255, 255, 255); LINE = dark ? RGB(52, 60, 76) : RGB(222, 225, 230); TRACK = dark ? RGB(52, 60, 76) : RGB(230, 232, 236);
+    INK = dark ? RGB(240, 242, 246) : RGB(29, 29, 31); DIM = dark ? RGB(170, 178, 192) : RGB(95, 99, 108); RED = dark ? RGB(255, 120, 120) : RGB(190, 45, 45); GREEN = dark ? RGB(96, 208, 140) : RGB(22, 130, 70);
+    for (HBRUSH *b : {&bg, &white, &field}) if (*b) DeleteObject(*b);
+    bg = CreateSolidBrush(BG); white = CreateSolidBrush(CARD); field = CreateSolidBrush(FIELD);
+}
+void dress(HWND c) {
+    wchar_t k[32]; GetClassNameW(c, k, 32); LONG st = GetWindowLongW(c, GWL_STYLE); bool btn = !lstrcmpiW(k, L"BUTTON"); int type = st & BS_TYPEMASK;
+    if (btn && type == BS_OWNERDRAW) return;
+    if (btn && type == BS_AUTOCHECKBOX) { SetWindowTheme(c, dark ? L"" : NULL, dark ? L"" : NULL); return; }   // bez motywu Windows napis przyjmuje nasz kolor
+    SetWindowTheme(c, dark ? (!lstrcmpiW(k, L"COMBOBOX") || !lstrcmpiW(k, L"EDIT") ? L"DarkMode_CFD" : L"DarkMode_Explorer") : !lstrcmpiW(k, WC_LISTVIEWW) ? L"Explorer" : NULL, NULL);
+    if (!lstrcmpiW(k, WC_LISTVIEWW)) {
+        ListView_SetBkColor(c, FIELD); ListView_SetTextBkColor(c, FIELD); ListView_SetTextColor(c, INK);
+        if (HWND h = ListView_GetHeader(c)) SetWindowTheme(h, dark ? L"DarkMode_ItemsView" : NULL, NULL);
+    }
+}
+void titleBar() { BOOL d = dark; DwmSetWindowAttribute(wnd, 20, &d, sizeof d); }
+void applyTheme() {
+    pickTheme(); titleBar();
+    for (HWND c = GetWindow(wnd, GW_CHILD); c; c = GetWindow(c, GW_HWNDNEXT)) dress(c);
+    RedrawWindow(wnd, NULL, NULL, RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN);
+}
+
 HWND add(int p, const wchar_t *cls, const std::wstring &text, DWORD style, int x, int y, int w, int h, int id, DWORD ex = 0) {
     HWND c = CreateWindowExW(ex, cls, text.c_str(), WS_CHILD | style, S(x), S(y), S(w), S(h), wnd, (HMENU)(INT_PTR)id, inst, NULL);
-    SendMessageW(c, WM_SETFONT, (WPARAM)font, TRUE); if (p >= 0) pages[p].push_back(c); else ShowWindow(c, SW_SHOW); return c;
+    SendMessageW(c, WM_SETFONT, (WPARAM)font, TRUE); dress(c); if (p >= 0) pages[p].push_back(c); else ShowWindow(c, SW_SHOW); return c;
 }
 HWND item(int id) { return GetDlgItem(wnd, id); }
 std::wstring textOf(HWND h) { int n = GetWindowTextLengthW(h); std::wstring s(n + 1, 0); GetWindowTextW(h, &s[0], n + 1); s.resize(n); return s; }
@@ -37,6 +69,10 @@ std::wstring clock(int m) { wchar_t b[16]; swprintf(b, 16, L"%d:%02d", m / 60, m
 int box(const std::wstring &t, UINT f) { return MessageBoxW(wnd, t.c_str(), TR("Kontrola rodzicielska by Paker", "Parental Control by Paker"), f); }
 void say(const std::wstring &t, bool bad = false) { message = t; messageBad = bad; InvalidateRect(wnd, NULL, TRUE); SetTimer(wnd, 2, 5000, NULL); }
 
+const wchar_t *dayName(int i) {
+    static const wchar_t *P[] = {L"Poniedziałek", L"Wtorek", L"Środa", L"Czwartek", L"Piątek", L"Sobota", L"Niedziela"}, *E[] = {L"Monday", L"Tuesday", L"Wednesday", L"Thursday", L"Friday", L"Saturday", L"Sunday"};
+    return tr(P[i], E[i]);
+}
 std::wstring problem(const std::string &a) {
     auto p = split(a, '\n'); std::string c = p.size() > 1 ? p[1] : "";
     if (c == "pin") return TR("Zły PIN.", "Wrong PIN.");
@@ -118,10 +154,9 @@ void loadUser() {
 }
 bool collect(Rules &r) {
     r = rules; r.on = SendMessageW(item(K_ON), BM_GETCHECK, 0, 0) == BST_CHECKED; r.adult = SendMessageW(item(K_ADULT), BM_GETCHECK, 0, 0) == BST_CHECKED; r.ai = SendMessageW(item(K_AI), BM_GETCHECK, 0, 0) == BST_CHECKED;
-    static const wchar_t *P[] = {L"poniedziałek", L"wtorek", L"środa", L"czwartek", L"piątek", L"sobota", L"niedziela"}, *E[] = {L"Monday", L"Tuesday", L"Wednesday", L"Thursday", L"Friday", L"Saturday", L"Sunday"};
     for (int i = 0; i < 7; i++) {
         r.days[i] = {(int)SendMessageW(days[i][0], CB_GETCURSEL, 0, 0) * 30, (int)SendMessageW(days[i][1], CB_GETCURSEL, 0, 0) * 30, LIMITS[SendMessageW(days[i][2], CB_GETCURSEL, 0, 0)]};
-        if (r.days[i].to <= r.days[i].from) { box(std::wstring(TR("Godzina „do” musi być późniejsza niż „od”: ", "The end time must be later than the start: ")) + (polish() ? P[i] : E[i]) + L".", MB_ICONINFORMATION); return false; }
+        if (r.days[i].to <= r.days[i].from) { box(std::wstring(TR("Godzina „do” musi być późniejsza niż „od”: ", "The end time must be later than the start: ")) + (dayName(i)) + L".", MB_ICONINFORMATION); return false; }
     }
     r.sites.clear(); std::wstring bad;
     std::string t = utf8(textOf(siteEdit)); for (char &c : t) if (c == ',' || c == ';' || c == ' ' || c == '\r') c = '\n';
@@ -180,7 +215,7 @@ void text(HDC dc, HFONT f, COLORREF c, const std::wstring &t, int x, int y, int 
     RECT r = {S(x), S(y), S(x + w), S(y + h)}; SelectObject(dc, f); SetTextColor(dc, c); DrawTextW(dc, t.c_str(), -1, &r, flags | DT_NOPREFIX);
 }
 void card(HDC dc, int x, int y, int w, int h) {
-    HPEN p = CreatePen(PS_SOLID, 1, RGB(222, 225, 230)); HGDIOBJ a = SelectObject(dc, p), b = SelectObject(dc, white);
+    HPEN p = CreatePen(PS_SOLID, 1, LINE); HGDIOBJ a = SelectObject(dc, p), b = SelectObject(dc, white);
     RoundRect(dc, S(x), S(y), S(x + w), S(y + h), S(14), S(14)); SelectObject(dc, a); SelectObject(dc, b); DeleteObject(p);
 }
 void paint(HDC dc) {
@@ -210,7 +245,7 @@ void paint(HDC dc) {
         }
         text(dc, font, DIM, d, 240, 182, 590, 60);
         if (on && num(5) < 1440 && num(5) > 0) {
-            RECT b = {S(240), S(244), S(818), S(252)}; HBRUSH g = CreateSolidBrush(RGB(230, 232, 236)), o = CreateSolidBrush(ok ? ORANGE : RED); FillRect(dc, &b, g);
+            RECT b = {S(240), S(244), S(818), S(252)}; HBRUSH g = CreateSolidBrush(TRACK), o = CreateSolidBrush(ok ? ORANGE : RED); FillRect(dc, &b, g);
             int total = num(4) + (left > 0 ? left : 0); b.right = b.left + (total ? MulDiv(b.right - b.left, num(4), total) : 0); FillRect(dc, &b, o); DeleteObject(g); DeleteObject(o);
         }
         text(dc, bold, INK, TR("Zmień czas na dziś", "Change today's time"), 214, 296, 400, 24, DT_SINGLELINE);
@@ -220,8 +255,7 @@ void paint(HDC dc) {
         card(dc, 214, 100, 630, 368);
         const wchar_t *h[] = {TR("Od", "From"), TR("Do", "To"), TR("Limit dziennie", "Daily limit")}; int x[] = {380, 500, 640};
         for (int i = 0; i < 3; i++) text(dc, bold, DIM, h[i], x[i], 112, 160, 22, DT_SINGLELINE);
-        static const wchar_t *P[] = {L"Poniedziałek", L"Wtorek", L"Środa", L"Czwartek", L"Piątek", L"Sobota", L"Niedziela"}, *E[] = {L"Monday", L"Tuesday", L"Wednesday", L"Thursday", L"Friday", L"Saturday", L"Sunday"};
-        for (int i = 0; i < 7; i++) text(dc, font, INK, polish() ? P[i] : E[i], 236, 144 + i * 44, 130, 24, DT_SINGLELINE);
+        for (int i = 0; i < 7; i++) text(dc, font, INK, dayName(i), 236, 144 + i * 44, 130, 24, DT_SINGLELINE);
         if (sel >= 0 && accounts[sel].admin) text(dc, font, RED, TR("To konto administratora – nie da się go pilnować.", "Administrator accounts cannot be managed."), 214, 478, 400, 40);
     } else if (page == P_APPS) {
         text(dc, bold, INK, TR("Gra lub program", "Game or program"), 214, 64, 300, 22, DT_SINGLELINE); text(dc, bold, INK, TR("Zasada", "Rule"), 554, 64, 200, 22, DT_SINGLELINE);
@@ -240,6 +274,7 @@ void paint(HDC dc) {
         text(dc, font, DIM, TR("Nie pamiętasz PIN-u? Uruchom panel jako administrator, a ustawisz nowy.", "Forgot the PIN? Run the panel as administrator to set a new one."), 238, 236, 590, 24, DT_SINGLELINE);
         text(dc, bold, INK, TR("Zanim zaczniesz", "Before you start"), 214, 300, 300, 24, DT_SINGLELINE);
         text(dc, font, DIM, TR("Dziecko powinno mieć własne, zwykłe konto w Windows, a konto rodzica – hasło. Inaczej ominie limity.", "The child needs their own standard Windows account, and the parent account needs a password. Otherwise limits can be bypassed."), 214, 324, 630, 44);
+        text(dc, font, INK, TR("Motyw", "Theme"), 214, 433, 110, 24, DT_SINGLELINE); text(dc, font, INK, TR("Język", "Language"), 506, 433, 104, 24, DT_SINGLELINE);
         text(dc, font, DIM, L"Parental Control by Paker " VERSION L"  ·  PakerSoft  ·  GPL v3", 214, 484, 630, 24, DT_SINGLELINE);
     }
 }
@@ -259,9 +294,17 @@ LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
         PAINTSTRUCT p; HDC dc = BeginPaint(h, &p); RECT r; GetClientRect(h, &r); HDC mem = CreateCompatibleDC(dc); HBITMAP bm = CreateCompatibleBitmap(dc, r.right, r.bottom); HGDIOBJ o = SelectObject(mem, bm);
         paint(mem); BitBlt(dc, 0, 0, r.right, r.bottom, mem, 0, 0, SRCCOPY); SelectObject(mem, o); DeleteObject(bm); DeleteDC(mem); EndPaint(h, &p); return 0;
     }
-    case WM_DRAWITEM: if (w == B_AD) adDraw((DRAWITEMSTRUCT *)l, font, dpi); else drawNav((DRAWITEMSTRUCT *)l); return TRUE;
+    case WM_DRAWITEM: if (w == B_AD) adDraw((DRAWITEMSTRUCT *)l, font, dpi, dark); else drawNav((DRAWITEMSTRUCT *)l); return TRUE;
     case M_AD: ShowWindow(item(B_AD), adReload() ? SW_SHOW : SW_HIDE); InvalidateRect(item(B_AD), NULL, TRUE); return 0;
-    case WM_CTLCOLORSTATIC: { int id = GetDlgCtrlID((HWND)l); SetBkMode((HDC)w, TRANSPARENT); return (LRESULT)(id == K_ADULT || id == K_AI ? white : bg); }
+    case WM_CTLCOLORSTATIC: { int id = GetDlgCtrlID((HWND)l); SetBkMode((HDC)w, TRANSPARENT); SetTextColor((HDC)w, INK); return (LRESULT)(id == K_ADULT || id == K_AI ? white : bg); }
+    case WM_CTLCOLORBTN: return (LRESULT)bg;
+    case WM_CTLCOLOREDIT: case WM_CTLCOLORLISTBOX: SetTextColor((HDC)w, INK); SetBkColor((HDC)w, FIELD); return (LRESULT)field;
+    case WM_SETTINGCHANGE: applyTheme(); return 0;
+    case WM_NOTIFY: {                                    // nagłówek listy w ciemnym motywie: jasny napis
+        auto *n = (NMHDR *)l;
+        if (n->code == NM_CUSTOMDRAW && dark && ListView_GetHeader(n->hwndFrom) == NULL) { auto *c = (NMCUSTOMDRAW *)l; if (c->dwDrawStage == CDDS_PREPAINT) return CDRF_NOTIFYITEMDRAW; if (c->dwDrawStage == CDDS_ITEMPREPAINT) SetTextColor(c->hdc, INK); }
+        return 0;
+    }
     case WM_TIMER: if (w == 1) refresh(); else { KillTimer(h, 2); message.clear(); InvalidateRect(h, NULL, TRUE); } return 0;
     case WM_COMMAND: {
         int id = LOWORD(w), code = HIWORD(w); if (filling) return 0;
@@ -288,8 +331,13 @@ LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
             pin = utf8(textOf(item(E_OLD))); bool ok = call("AUTH", "", b) && call("SETPIN", utf8(a), b); pin = ok ? utf8(a) : old;
             if (ok) { say(TR("PIN zmieniony.", "PIN changed.")); for (int x : {E_OLD, E_NEW, E_NEW2}) SetWindowTextW(item(x), L""); } break;
         }
-        case B_FEEDBACK: ShellExecuteW(h, L"open", L"https://mail.google.com/mail/?view=cm&fs=1&to=pakersoft@gmail.com&su=Parental%20Control%20by%20Paker%20" VERSION, NULL, NULL, SW_SHOWNORMAL); break;
-        case B_SITE: ShellExecuteW(h, L"open", L"https://pakersoft.com/", NULL, NULL, SW_SHOWNORMAL); break;
+        case C_THEME: if (code == CBN_SELCHANGE) { static const wchar_t *T[] = {L"", L"light", L"dark"}; setSetting(L"Theme", T[SendMessageW((HWND)l, CB_GETCURSEL, 0, 0)]); applyTheme(); } break;
+        case C_LANG: if (code == CBN_SELCHANGE) {         // nowy język: okno otwiera się od nowa
+            int i = (int)SendMessageW((HWND)l, CB_GETCURSEL, 0, 0); setSetting(L"Lang", i ? std::wstring(CODES[i - 1]) : L"");
+            ShellExecuteW(NULL, L"open", selfPath().c_str(), NULL, NULL, SW_SHOWNORMAL); DestroyWindow(h);
+        } break;
+        case B_FEEDBACK: ShellExecuteW(h, L"open", (L"https://pakersoft.com/feedback/index.html#app=parental-control&version=" VERSION L"&platform=Windows&lang=" + std::wstring(language() ? L"en" : L"pl")).c_str(), NULL, NULL, SW_SHOWNORMAL); break;
+        case B_SITE: ShellExecuteW(h, L"open", L"https://pakersoft.com/?app=parental-control", NULL, NULL, SW_SHOWNORMAL); break;
         case B_AD: adOpen(h); break;
         }
         return 0;
@@ -333,12 +381,33 @@ void build() {
     for (int i = 0; i < 3; i++) add(P_SETTINGS, L"EDIT", L"", ED | ES_PASSWORD, 400, 112 + i * 38, 200, 28, E_OLD + i);
     add(P_SETTINGS, L"BUTTON", TR("Zmień PIN", "Change PIN"), BT, 620, 187, 150, 30, B_PIN);
     add(P_SETTINGS, L"BUTTON", TR("Prześlij uwagi", "Send feedback"), BT, 214, 384, 180, 34, B_FEEDBACK); add(P_SETTINGS, L"BUTTON", TR("Strona programu", "Website"), BT, 404, 384, 180, 34, B_SITE);
+    HWND th = add(P_SETTINGS, L"COMBOBOX", L"", CB, 330, 430, 150, 200, C_THEME), la = add(P_SETTINGS, L"COMBOBOX", L"", CB, 614, 430, 230, 400, C_LANG);
+    for (const wchar_t *x : {TR("System", "System"), TR("Jasny", "Light"), TR("Ciemny", "Dark")}) SendMessageW(th, CB_ADDSTRING, 0, (LPARAM)x);
+    std::wstring now = setting(L"Theme"), lng = setting(L"Lang"); SendMessageW(th, CB_SETCURSEL, now == L"light" ? 1 : now == L"dark" ? 2 : 0, 0);
+    SendMessageW(la, CB_ADDSTRING, 0, (LPARAM)TR("Język systemu", "System language")); int at = 0, k = 0;
+    for (const wchar_t *x : {L"Polski", L"English", L"Deutsch", L"Français", L"Español", L"Italiano", L"Português", L"Nederlands", L"Čeština", L"Slovenčina", L"Українська", L"Русский", L"Türkçe", L"简体中文"}) { SendMessageW(la, CB_ADDSTRING, 0, (LPARAM)x); if (lng == CODES[k++]) at = k; }
+    SendMessageW(la, CB_SETCURSEL, at, 0);
     add(P_LOGIN, L"EDIT", L"", ED | ES_PASSWORD, 260, 200, 340, 32, E_LOGIN); if (firstPin) add(P_LOGIN, L"EDIT", L"", ED | ES_PASSWORD, 260, 270, 340, 32, E_LOGIN2);
     add(P_LOGIN, L"BUTTON", firstPin ? TR("Ustaw PIN", "Set PIN") : TR("Otwórz panel", "Open panel"), BT | BS_DEFPUSHBUTTON, 260, firstPin ? 318 : 250, 340, 38, B_LOGIN);
 }
 }
 
-int panelMain(bool setup) {
+// ParentalControl.exe /ekrany <folder> <PIN> – zrzuty zakładek do prób i instrukcji
+void shots(const std::wstring &dir, const std::wstring &code) {
+    auto wait = [] { for (ULONGLONG t = GetTickCount64(); GetTickCount64() - t < 700; Sleep(10)) { MSG m; while (PeekMessageW(&m, NULL, 0, 0, PM_REMOVE)) { TranslateMessage(&m); DispatchMessageW(&m); } } };
+    auto save = [&](int n) {
+        wait(); RECT r; GetWindowRect(wnd, &r); int W = r.right - r.left, H = r.bottom - r.top; HDC dc = GetDC(NULL), mem = CreateCompatibleDC(dc);
+        BITMAPINFO b = {}; b.bmiHeader = {sizeof(BITMAPINFOHEADER), W, H, 1, 24, BI_RGB, 0, 0, 0, 0, 0}; void *px; HBITMAP bm = CreateDIBSection(dc, &b, DIB_RGB_COLORS, &px, NULL, 0); HGDIOBJ o = SelectObject(mem, bm);
+        PrintWindow(wnd, mem, 2); GdiFlush(); DWORD size = ((W * 3 + 3) & ~3) * H, w; BITMAPFILEHEADER f = {0x4D42, 54 + size, 0, 0, 54};
+        HANDLE h = CreateFileW((dir + L"\\" + std::to_wstring(n) + L".bmp").c_str(), GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, 0, NULL);
+        if (h != INVALID_HANDLE_VALUE) { WriteFile(h, &f, 14, &w, NULL); WriteFile(h, &b.bmiHeader, 40, &w, NULL); WriteFile(h, px, size, &w, NULL); CloseHandle(h); }
+        SelectObject(mem, o); DeleteObject(bm); DeleteDC(mem); ReleaseDC(NULL, dc);
+    };
+    save(0); SetWindowTextW(item(E_LOGIN), code.c_str()); login();
+    for (int i = 0; i < 6; i++) { if (i == P_REPORT) loadReport(); showPage(i); save(i + 1); }
+    DestroyWindow(wnd);
+}
+int panelMain(bool setup, const std::wstring &dir, const std::wstring &code) {
     inst = GetModuleHandleW(NULL); HDC dc = GetDC(NULL); dpi = GetDeviceCaps(dc, LOGPIXELSY); ReleaseDC(NULL, dc);
     std::string a; for (int i = 0; i < 20 && !ask("HELLO", a); i++) Sleep(250);
     const wchar_t *T = TR("Kontrola rodzicielska by Paker", "Parental Control by Paker"); auto p = split(a, '\n');
@@ -349,18 +418,20 @@ int panelMain(bool setup) {
         if (setup) return 1;
         return (INT_PTR)ShellExecuteW(NULL, L"runas", selfPath().c_str(), L"/setup", NULL, SW_SHOWNORMAL) > 32 ? 0 : 1;
     }
-    if (has && admin && MessageBoxW(NULL, TR("Panel działa jako administrator. Ustawić nowy PIN?\n\nWybierz „Nie”, jeśli pamiętasz obecny.", "The panel is running as administrator. Set a new PIN?\n\nChoose No if you remember the current one."), T, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) == IDYES) firstPin = true;
+    if (has && admin && dir.empty() && MessageBoxW(NULL, TR("Panel działa jako administrator. Ustawić nowy PIN?\n\nWybierz „Nie”, jeśli pamiętasz obecny.", "The panel is running as administrator. Set a new PIN?\n\nChoose No if you remember the current one."), T, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) == IDYES) firstPin = true;
 #else
-    (void)setup; (void)admin;
+    (void)setup; (void)admin; if (!dir.empty()) firstPin = false;
 #endif
     INITCOMMONCONTROLSEX ic = {sizeof ic, ICC_LISTVIEW_CLASSES | ICC_STANDARD_CLASSES}; InitCommonControlsEx(&ic);
-    auto mk = [](int px, int wt) { return CreateFontW(-S(px), 0, 0, 0, wt, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI"); };
-    font = mk(14, FW_NORMAL); bold = mk(14, FW_SEMIBOLD); head = mk(24, FW_SEMIBOLD); huge = mk(44, FW_SEMIBOLD); bg = CreateSolidBrush(BG); white = CreateSolidBrush(RGB(255, 255, 255));
+    auto mk = [](int px, int wt) { return CreateFontW(-S(px), 0, 0, 0, wt, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, language() == 13 ? L"Microsoft YaHei UI" : L"Segoe UI"); };
+    font = mk(14, FW_NORMAL); bold = mk(14, FW_SEMIBOLD); head = mk(24, FW_SEMIBOLD); huge = mk(44, FW_SEMIBOLD); pickTheme();
     WNDCLASSW c = {}; c.lpfnWndProc = proc; c.hInstance = inst; c.lpszClassName = L"PakerParentalPanel"; c.hCursor = LoadCursorW(NULL, IDC_ARROW); c.hIcon = LoadIconW(inst, MAKEINTRESOURCEW(1)); RegisterClassW(&c);
     const DWORD st = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN; RECT r = {0, 0, S(868), S(620)}; AdjustWindowRect(&r, st, FALSE);
     int W = r.right - r.left, H = r.bottom - r.top; RECT wa; SystemParametersInfoW(SPI_GETWORKAREA, 0, &wa, 0);
     wnd = CreateWindowExW(WS_EX_CONTROLPARENT, c.lpszClassName, T, st, wa.left + std::max(0L, (wa.right - wa.left - W) / 2), wa.top + std::max(0L, (wa.bottom - wa.top - H) / 2), W, H, NULL, NULL, inst, NULL);
-    build(); adReload(); showPage(P_LOGIN); ShowWindow(wnd, SW_SHOW); SetFocus(item(E_LOGIN)); adStart(wnd, M_AD);
+    titleBar(); build(); adReload(); showPage(P_LOGIN); ShowWindow(wnd, SW_SHOW); SetFocus(item(E_LOGIN)); adStart(wnd, M_AD);
+    paker_wersja::check(T, "parental-control", utf8(VERSION).c_str(), langCode);           // „Aktualizuj / Pomiń”
+    if (!dir.empty()) { shots(dir, code); return 0; }
     MSG m; while (GetMessageW(&m, NULL, 0, 0) > 0) if (!IsDialogMessageW(wnd, &m)) { TranslateMessage(&m); DispatchMessageW(&m); }
     return 0;
 }

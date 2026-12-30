@@ -1,5 +1,6 @@
 #include "ad.h"
 #include "banners.h"
+#include "ipc.h"
 #include <shellapi.h>
 #include <objidl.h>
 #include <cstdio>
@@ -10,22 +11,14 @@
 namespace {
 const char *const IDS[] = {"paker", "pdf-reader", "office", "pdf-editor", "print-to-pdf", "qr", "wifi-scanner", "battery-info", "hardcheck"};
 const Banner BUILT_IN[] = {
-    {"pdf-reader", "PDF Reader by Paker", "czyta każdy PDF", PAKER_SITE, "", ""},
-    {"paker", "Paker by Paker", "spakuje wszystko", PAKER_SITE, "", ""},
-    {"office", "Office by Paker", "napisze, policzy i pokaże", PAKER_SITE, "", ""},
-    {"hardcheck", "HardCheck by Paker", "sprawdzi sprzęt przed zakupem", PAKER_SITE, "", ""},
+    {"pdf-reader", "PDF Reader by Paker", "", PAKER_SITE, "", ""}, {"paker", "Paker by Paker", "", PAKER_SITE, "", ""},
+    {"office", "Office by Paker", "", PAKER_SITE, "", ""}, {"hardcheck", "HardCheck by Paker", "", PAKER_SITE, "", ""},
 };
 
 Banner current;
 HWND window;
 UINT changed;
 
-std::wstring wide(const std::string &s) {
-    int n = MultiByteToWideChar(CP_UTF8, 0, s.data(), (int)s.size(), NULL, 0);
-    std::wstring w(n, 0);
-    if (n) MultiByteToWideChar(CP_UTF8, 0, s.data(), (int)s.size(), &w[0], n);
-    return w;
-}
 
 std::wstring dir() {
     wchar_t base[MAX_PATH];
@@ -61,7 +54,7 @@ DWORD WINAPI fetch(LPVOID) {
     std::wstring tmp = d + L"banners.tmp";
     std::string json;
     std::vector<Banner> list;
-    if (!download("banners.json", tmp) || !readFile(tmp, json) || !parseBanners(json, "windows", "parental-control", list)) return 0;
+    if (!download("banners.json", tmp) || !readFile(tmp, json) || !parseBanners(json, "windows", "parental-control", langCode(), list)) return 0;
     for (auto &b : list)
         for (const std::string &p : {b.icon, b.image})
             if (!p.empty()) download(p, d + wide(cacheName(p)));
@@ -143,7 +136,7 @@ bool adReload() {
     static const unsigned turn = (unsigned)(GetTickCount64() / 1000);
     std::string json;
     std::vector<Banner> list;
-    if (dir().empty() || !readFile(dir() + L"banners.json", json) || !parseBanners(json, "windows", "parental-control", list))
+    if (dir().empty() || !readFile(dir() + L"banners.json", json) || !parseBanners(json, "windows", "parental-control", langCode(), list))
         list.assign(BUILT_IN, BUILT_IN + 4);
     if (list.empty()) return false;
     current = list[turn % list.size()];
@@ -160,12 +153,12 @@ void adOpen(HWND owner) {
 }
 
 // nazwa, hasło i przycisk w obwódce na białym pasku, przed nimi ikona; albo własna grafika na cały pasek
-void adDraw(const DRAWITEMSTRUCT *d, HFONT font, int dpi) {
+void adDraw(const DRAWITEMSTRUCT *d, HFONT font, int dpi, bool dark) {
     auto S = [dpi](int v) { return MulDiv(v, dpi, 96); };
     HDC dc = d->hDC; RECT r = d->rcItem;
-    FillRect(dc, &r, (HBRUSH)GetStockObject(WHITE_BRUSH));
+    { HBRUSH bar = CreateSolidBrush(dark ? RGB(24, 28, 36) : RGB(255, 255, 255)); FillRect(dc, &r, bar); DeleteObject(bar); }
     RECT line = {r.left, r.top, r.right, r.top + 1};
-    HBRUSH grey = CreateSolidBrush(RGB(215, 215, 220)); FillRect(dc, &line, grey); DeleteObject(grey);
+    HBRUSH grey = CreateSolidBrush(dark ? RGB(55, 62, 76) : RGB(215, 215, 220)); FillRect(dc, &line, grey); DeleteObject(grey);
 
     if (void *picture = fileImage(current.image)) {
         UINT w = 0, h = 0;
@@ -181,13 +174,13 @@ void adDraw(const DRAWITEMSTRUCT *d, HFONT font, int dpi) {
         freeImage(picture);
     }
 
-    std::wstring name = wide(current.title), slogan = wide(current.text);
+    std::wstring see = TR("Zobacz na PakerSoft.com", "See on PakerSoft.com"), name = wide(current.title), slogan = wide(current.text);
     LOGFONTW lf; GetObjectW(font, sizeof lf, &lf); lf.lfWeight = FW_BOLD;
     HFONT bold = CreateFontIndirectW(&lf);
     SIZE t, x, o;
     HGDIOBJ old = SelectObject(dc, bold);
     GetTextExtentPoint32W(dc, name.c_str(), (int)name.size(), &t);
-    GetTextExtentPoint32W(dc, L"Zobacz", 6, &o);
+    GetTextExtentPoint32W(dc, see.c_str(), (int)see.size(), &o);
     SelectObject(dc, font);
     GetTextExtentPoint32W(dc, slogan.c_str(), (int)slogan.size(), &x);
     void *icon = fileImage(current.icon);
@@ -198,16 +191,16 @@ void adDraw(const DRAWITEMSTRUCT *d, HFONT font, int dpi) {
     left += pic;
     SetBkMode(dc, TRANSPARENT);
     const UINT f = DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX;
-    SelectObject(dc, bold); SetTextColor(dc, RGB(29, 29, 31));
+    SelectObject(dc, bold); SetTextColor(dc, dark ? RGB(240, 242, 246) : RGB(29, 29, 31));
     RECT a = {left, r.top, left + t.cx, r.bottom}; DrawTextW(dc, name.c_str(), -1, &a, f);
-    SelectObject(dc, font); SetTextColor(dc, RGB(105, 105, 110));
+    SelectObject(dc, font); SetTextColor(dc, dark ? RGB(170, 178, 192) : RGB(105, 105, 110));
     RECT b = {a.right + gap, r.top, a.right + gap + x.cx, r.bottom}; DrawTextW(dc, slogan.c_str(), -1, &b, f);
     RECT c = {b.right + gap, top, b.right + gap + pill, top + h};
     HPEN pen = CreatePen(PS_SOLID, S(2), RGB(240, 138, 36));
     HGDIOBJ oldPen = SelectObject(dc, pen), oldBrush = SelectObject(dc, GetStockObject(NULL_BRUSH));
     RoundRect(dc, c.left, c.top, c.right, c.bottom, h, h);
-    SelectObject(dc, bold); SetTextColor(dc, RGB(29, 29, 31));
-    DrawTextW(dc, L"Zobacz", -1, &c, f | DT_CENTER);
+    SelectObject(dc, bold); SetTextColor(dc, dark ? RGB(240, 242, 246) : RGB(29, 29, 31));
+    DrawTextW(dc, see.c_str(), -1, &c, f | DT_CENTER);
     if (d->itemState & ODS_FOCUS) { RECT fr = c; InflateRect(&fr, -S(4), -S(4)); DrawFocusRect(dc, &fr); }
     SelectObject(dc, oldPen); SelectObject(dc, oldBrush); SelectObject(dc, old);
     DeleteObject(pen); DeleteObject(bold);
