@@ -25,3 +25,10 @@ def side(h):
 for n in range(4): side(n * 30).save(root + f"/installer/welcome-{n + 1}.bmp")
 side(0).save(root + "/installer/welcome.bmp")
 h = Image.new("RGB", (300, 114), "white"); i = icon().resize((96, 96), Image.LANCZOS); h.paste(i, (190, 9), i); h.save(root + "/installer/header.bmp")
+# klatki animacji (512 px, przezroczyste tło) i ikona na stronę: punkt obchodzi zegar
+os.makedirs(root + "/art", exist_ok=True)
+frames = [icon(1024, n * 72).resize((512, 512), Image.LANCZOS) for n in range(5)]
+for n, f in enumerate(frames): f.save(root + f"/art/ikona-{n + 1}.webp", lossless=True)
+frames[0].save(root + "/art/icon.png")
+smooth = [icon(1024, n * 18).resize((256, 256), Image.LANCZOS) for n in range(20)]
+smooth[0].save(root + "/art/parental-control-anim.webp", save_all=True, append_images=smooth[1:], duration=[700] + [55] * 19, loop=0, lossless=True)

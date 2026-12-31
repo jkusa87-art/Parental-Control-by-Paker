@@ -41,11 +41,18 @@ void pickTheme() {
     for (HBRUSH *b : {&bg, &white, &field}) if (*b) DeleteObject(*b);
     bg = CreateSolidBrush(BG); white = CreateSolidBrush(CARD); field = CreateSolidBrush(FIELD);
 }
+LRESULT CALLBACK listProc(HWND h, UINT m, WPARAM w, LPARAM l, UINT_PTR, DWORD_PTR) {   // nagłówek listy w ciemnym motywie: jasny napis
+    if (m == WM_NOTIFY && dark && ((NMHDR *)l)->code == NM_CUSTOMDRAW) {
+        auto *c = (NMCUSTOMDRAW *)l; if (c->dwDrawStage == CDDS_PREPAINT) return CDRF_NOTIFYITEMDRAW;
+        if (c->dwDrawStage == CDDS_ITEMPREPAINT) { SetTextColor(c->hdc, INK); return CDRF_DODEFAULT; }
+    }
+    return DefSubclassProc(h, m, w, l);
+}
 void dress(HWND c) {
     wchar_t k[32]; GetClassNameW(c, k, 32); LONG st = GetWindowLongW(c, GWL_STYLE); bool btn = !lstrcmpiW(k, L"BUTTON"); int type = st & BS_TYPEMASK;
     if (btn && type == BS_OWNERDRAW) return;
     if (btn && type == BS_AUTOCHECKBOX) { SetWindowTheme(c, dark ? L"" : NULL, dark ? L"" : NULL); return; }   // bez motywu Windows napis przyjmuje nasz kolor
-    SetWindowTheme(c, dark ? (!lstrcmpiW(k, L"COMBOBOX") || !lstrcmpiW(k, L"EDIT") ? L"DarkMode_CFD" : L"DarkMode_Explorer") : !lstrcmpiW(k, WC_LISTVIEWW) ? L"Explorer" : NULL, NULL);
+    SetWindowTheme(c, dark ? (!lstrcmpiW(k, L"COMBOBOX") || (!lstrcmpiW(k, L"EDIT") && !(st & ES_MULTILINE)) ? L"DarkMode_CFD" : L"DarkMode_Explorer") : !lstrcmpiW(k, WC_LISTVIEWW) ? L"Explorer" : NULL, NULL);
     if (!lstrcmpiW(k, WC_LISTVIEWW)) {
         ListView_SetBkColor(c, FIELD); ListView_SetTextBkColor(c, FIELD); ListView_SetTextColor(c, INK);
         if (HWND h = ListView_GetHeader(c)) SetWindowTheme(h, dark ? L"DarkMode_ItemsView" : NULL, NULL);
@@ -229,7 +236,9 @@ void paint(HDC dc) {
         return;
     }
     RECT nav = {0, 0, S(190), r.bottom}; HBRUSH n = CreateSolidBrush(NAVY); FillRect(dc, &nav, n); DeleteObject(n);
-    text(dc, bold, RGB(255, 255, 255), TR("Kontrola rodzicielska", "Parental Control"), 18, 18, 166, 24, DT_SINGLELINE); text(dc, font, RGB(170, 182, 200), L"by Paker", 18, 40, 166, 22, DT_SINGLELINE);
+    std::wstring brand = TR("Kontrola rodzicielska", "Parental Control"); SIZE z; SelectObject(dc, bold); GetTextExtentPoint32W(dc, brand.c_str(), (int)brand.size(), &z);
+    HFONT slim = z.cx > S(164) ? CreateFontW(-S(12), 0, 0, 0, FW_SEMIBOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI") : NULL;
+    text(dc, slim ? slim : bold, RGB(255, 255, 255), brand, 18, 18, 168, 24, DT_SINGLELINE); SelectObject(dc, font); if (slim) DeleteObject(slim); text(dc, font, RGB(170, 182, 200), L"by Paker", 18, 40, 166, 22, DT_SINGLELINE);
     text(dc, font, DIM, TR("Konto dziecka:", "Child's account:"), 214, 22, 110, 22, DT_SINGLELINE);
     if (!message.empty()) text(dc, font, messageBad ? RED : GREEN, message, 214, 524, page == P_TODAY || page >= P_REPORT ? 630 : 470, 40);
     if (page == P_TODAY) {
@@ -300,11 +309,6 @@ LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_CTLCOLORBTN: return (LRESULT)bg;
     case WM_CTLCOLOREDIT: case WM_CTLCOLORLISTBOX: SetTextColor((HDC)w, INK); SetBkColor((HDC)w, FIELD); return (LRESULT)field;
     case WM_SETTINGCHANGE: applyTheme(); return 0;
-    case WM_NOTIFY: {                                    // nagłówek listy w ciemnym motywie: jasny napis
-        auto *n = (NMHDR *)l;
-        if (n->code == NM_CUSTOMDRAW && dark && ListView_GetHeader(n->hwndFrom) == NULL) { auto *c = (NMCUSTOMDRAW *)l; if (c->dwDrawStage == CDDS_PREPAINT) return CDRF_NOTIFYITEMDRAW; if (c->dwDrawStage == CDDS_ITEMPREPAINT) SetTextColor(c->hdc, INK); }
-        return 0;
-    }
     case WM_TIMER: if (w == 1) refresh(); else { KillTimer(h, 2); message.clear(); InvalidateRect(h, NULL, TRUE); } return 0;
     case WM_COMMAND: {
         int id = LOWORD(w), code = HIWORD(w); if (filling) return 0;
@@ -348,7 +352,7 @@ LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
     return DefWindowProcW(h, m, w, l);
 }
 HWND list(int p, int id, int y, int hgt, const wchar_t *a, const wchar_t *b) {
-    HWND v = add(p, WC_LISTVIEWW, L"", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_TABSTOP | WS_BORDER, 214, y, 630, hgt, id); ListView_SetExtendedListViewStyle(v, LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER);
+    HWND v = add(p, WC_LISTVIEWW, L"", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_TABSTOP | WS_BORDER, 214, y, 630, hgt, id); ListView_SetExtendedListViewStyle(v, LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER); SetWindowSubclass(v, listProc, 1, 0);
     LVCOLUMNW c = {}; c.mask = LVCF_TEXT | LVCF_WIDTH; c.cx = S(430); c.pszText = (LPWSTR)a; ListView_InsertColumn(v, 0, &c); c.cx = S(175); c.pszText = (LPWSTR)b; ListView_InsertColumn(v, 1, &c); return v;
 }
 void build() {
