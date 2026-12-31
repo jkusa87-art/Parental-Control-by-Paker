@@ -1,11 +1,6 @@
-## 0.1.1 (wersja testowa)
+## 0.1.2 (wersja testowa)
 
-- 14 języków w programie, instalatorze i oknie dziecka. Na start język systemu, a gdy go nie ma, angielski.
-- Jasny i ciemny motyw oraz wybór języka w Ustawieniach.
-- Program sam sprawdza, czy jest nowsza wersja.
-- Odinstalowanie usuwa też skróty do programu.
-- Plik instalatora nazywa się teraz `ParentalControl-Windows.exe`.
+- Działa razem z blokadą stron oszustów w Ochronie AI by Paker: filtr 18+ i ta blokada już się nie wykluczają.
+- Może być częścią Ochrony AI by Paker i otwierać się z jej okna.
 
-Dziecko potrzebuje własnego, zwykłego konta Windows, a konto rodzica hasła. Plik nie ma płatnego podpisu, więc Windows może pokazać ostrzeżenie.
-
-14 languages in the app, installer and the child's messages; light and dark theme and a language choice in Settings; a check for new versions; uninstalling also removes shortcuts. The installer file is now `ParentalControl-Windows.exe`.
+Works together with scam site blocking in AI Security by Paker: the 18+ filter and that blocking no longer exclude each other. It can also be installed as a part of AI Security by Paker and open from its window.

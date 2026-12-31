@@ -286,7 +286,16 @@ Section "Program" SecMain
 
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\App Paths\${EXE}" "" "$INSTDIR\${EXE}"
   Delete "$SMPROGRAMS\Parental Control by Paker.lnk"
+  ; jako część Ochrony AI by Paker (/CZESC) otwiera się z jej okna, więc bez osobnego skrótu
+  ${GetParameters} $R0
+  ClearErrors
+  ${GetOptions} $R0 "/CZESC" $R1
+  ${If} ${Errors}
   CreateShortCut "$SMPROGRAMS\$(T_NAME).lnk" "$INSTDIR\${EXE}" "" "$INSTDIR\${EXE}" 0 SW_SHOWNORMAL "" "$(M_SHORTCUT)"
+  ${Else}
+    Delete "$SMPROGRAMS\$(T_NAME).lnk"
+    WriteRegDWORD HKLM "Software\Paker\ParentalControl" "Czesc" 1
+  ${EndIf}
 
   WriteRegStr HKLM "${UNINSTKEY}" "DisplayName" "${APPNAME}"
   WriteRegStr HKLM "${UNINSTKEY}" "DisplayIcon" "$INSTDIR\${EXE},0"

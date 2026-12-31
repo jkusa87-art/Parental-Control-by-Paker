@@ -292,12 +292,23 @@ void nrpt(const wchar_t *id, const std::vector<std::wstring> &names, const std::
     RegSetValueExW(k, L"Comment", 0, REG_SZ, (BYTE *)note, (DWORD)(wcslen(note) + 1) * 2);
     RegCloseKey(k);
 }
+// Ochrona AI by Paker ma własną regułę „.” z filtrem oszustw. Gdy dziecko jest zalogowane, podmieniamy w niej tylko serwery
+// na filtr dla dzieci (blokuje to samo i więcej), a potem przywracamy. Reguły ani nie tworzymy, ani nie usuwamy.
+const wchar_t *const AI_RULE = L"{7d0c5f1e-3b52-4f0e-9c61-50414b455201}";
+const wchar_t *const AI_DNS = L"86.54.11.1;86.54.11.201;9.9.9.9";            // jak w shared/site_guard.py
+bool borrow(bool on) {                                // true = reguła Ochrony AI istnieje i jest w żądanym stanie
+    std::wstring key = std::wstring(NRPT) + AI_RULE; wchar_t v[256] = L""; DWORD n = sizeof v;
+    if (RegGetValueW(HKEY_LOCAL_MACHINE, key.c_str(), L"GenericDNSServers", RRF_RT_REG_SZ, NULL, v, &n)) return false;
+    const wchar_t *from = on ? AI_DNS : CHILD_DNS, *to = on ? CHILD_DNS : AI_DNS;
+    if (!wcscmp(v, to)) return true;
+    return !wcscmp(v, from) && !RegSetKeyValueW(HKEY_LOCAL_MACHINE, key.c_str(), L"GenericDNSServers", REG_SZ, to, (DWORD)(wcslen(to) + 1) * 2);
+}
 bool foreignFilter() {                                // inny program (np. Ochrona AI by Paker albo VPN) kieruje już wszystkimi adresami
     HKEY k; std::wstring base(NRPT); base.pop_back(); bool found = false;
     if (RegOpenKeyExW(HKEY_LOCAL_MACHINE, base.c_str(), 0, KEY_READ, &k)) return false;
     wchar_t n[256]; DWORD len = 256;
     for (DWORD i = 0; !RegEnumKeyExW(k, i, n, &len, NULL, NULL, NULL, NULL); i++, len = 256) {
-        if (!_wcsicmp(n, RULE_ALL)) continue;
+        if (!_wcsicmp(n, RULE_ALL) || !_wcsicmp(n, AI_RULE)) continue;
         wchar_t v[4096] = {}; DWORD s = sizeof v - 4;
         if (!RegGetValueW(k, n, L"Name", RRF_RT_REG_MULTI_SZ, NULL, v, &s)) for (wchar_t *p = v; *p; p += wcslen(p) + 1) if (!wcscmp(p, L".")) found = true;
     }
@@ -338,14 +349,15 @@ void sites(const std::vector<Session> &active) {       // zasady dziecka obowią
         adult = adult || c->second.rules.adult;
     }
     for (auto &c : children) any = any || (c.second.rules.on && (c.second.rules.adult || c.second.rules.ai || !c.second.rules.sites.empty()));
-    static int turn = 0;
-    if (adult && turn++ % 30 == 0) filterBusy = foreignFilter();
-    if (!adult) { filterBusy = false; turn = 0; }
-    std::string want = std::string(any ? "p" : "-") + (adult && !filterBusy ? "a" : "-"); for (auto &x : list) want += "," + x;
+    static int turn = 0; static bool shared = false;
+    if (adult && turn++ % 30 == 0) { filterBusy = foreignFilter(); shared = !filterBusy && borrow(true); }
+    if (!adult) { filterBusy = shared = false; turn = 0; }
+    std::string want = std::string(any ? "p" : "-") + (adult && !filterBusy ? shared ? "s" : "a" : "-"); for (auto &x : list) want += "," + x;
     if (want == sitesNow) return;
     sitesNow = want;
     std::vector<std::wstring> names; for (auto &x : list) { names.push_back(wide("." + x)); names.push_back(wide(x)); }
-    bool all = adult && !filterBusy;
+    bool all = adult && !filterBusy && !shared;
+    if (!shared) borrow(false);
     nrpt(RULE_LIST, names, L"127.7.7.7");
     nrpt(RULE_HOME, all ? std::vector<std::wstring>{L".local", L".lan", L".home", L".home.arpa", L".internal", L".localdomain", L".intranet", L".fritz.box"} : std::vector<std::wstring>{}, L"");
     nrpt(RULE_ALL, all ? std::vector<std::wstring>{L"."} : std::vector<std::wstring>{}, CHILD_DNS);
@@ -433,7 +445,7 @@ std::string verdictText(const Child &c, const Local &t) {
 }
 std::string handle(const std::string &q, const Caller &who) {
     size_t nl = q.find('\n'); std::string cmd = q.substr(0, nl), rest = nl == std::string::npos ? "" : q.substr(nl + 1);
-    if (cmd == "HELLO") { std::lock_guard<std::mutex> g(lock); return std::string("OK\n") + (pinHash.empty() ? "0" : "1") + "\n" + (who.admin ? "1" : "0"); }
+    if (cmd == "HELLO") { std::lock_guard<std::mutex> g(lock); return std::string("OK\n") + (pinHash.empty() ? "0" : "1") + "\n" + (who.admin ? "1" : "0") + "\n" + utf8(VERSION); }
     if (cmd == "STATUS") {                             // dziecko widzi tylko własny czas
         std::lock_guard<std::mutex> g(lock); auto i = children.find(who.sid); if (i == children.end()) return "OK\n0";
         auto x = closed.find(who.sid); bool fresh = x != closed.end() && uptime() - x->second.second < 6;
@@ -601,6 +613,6 @@ int uninstallService() {                               // cofa wszystko, co prog
     if (s) { stopService(s); DeleteService(s); CloseServiceHandle(s); }
     if (m) CloseServiceHandle(m);
     for (auto r : {RULE_LIST, RULE_ALL, RULE_HOME}) nrpt(r, {}, L"");
-    policies(false); flushDns();
+    borrow(false); policies(false); flushDns();
     return 0;
 }

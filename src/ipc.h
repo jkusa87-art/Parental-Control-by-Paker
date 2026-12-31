@@ -7,7 +7,7 @@
 #define PIPE_NAME L"\\\\.\\pipe\\PakerParentalControl"
 #endif
 #define SERVICE_NAME L"PakerParentalControl"
-#define VERSION L"0.1.1"
+#define VERSION L"0.1.2"
 std::wstring wide(const std::string &s);
 std::string utf8(const std::wstring &w);
 bool ask(const std::string &request, std::string &answer);     // false = usługa nie odpowiada
@@ -15,7 +15,7 @@ int serviceMain();                                             // ParentalContro
 int installService();
 int uninstallService();
 int agentMain();                                               // okno dziecka: /agent
-int panelMain(bool firstRun, const std::wstring &dir = L"", const std::wstring &code = L"");                                  // okno rodzica
+int panelMain(bool firstRun, const std::wstring &dir = L"", const std::wstring &code = L"", bool pinOnly = false);                                  // okno rodzica
 std::wstring selfPath();
 int language();                                               // 0 pl, 1 en, dalej kolejność z tools/lang.py; brak języka systemu = angielski
 const char *langCode();

@@ -1,4 +1,4 @@
-# Kontrola rodzicielska by Paker 0.1.1 (wersja testowa)
+# Kontrola rodzicielska by Paker 0.1.2 (wersja testowa)
 
 Darmowe limity czasu, blokada gier i stron na komputerze dziecka. Windows 10 i 11 (64-bit), bez konta i bez serwera: wszystko zostaje na komputerze.
 
@@ -14,7 +14,7 @@ Darmowe limity czasu, blokada gier i stron na komputerze dziecka. Windows 10 i 1
 Dziecko ma własne **zwykłe** konto Windows (nie administratora), a konto rodzica ma hasło.
 
 ## Czego nie robi
-Nie działa w trybie awaryjnym Windows ani po uruchomieniu innego systemu z pendrive'a. VPN lub przeglądarka z własnym szyfrowanym DNS może ominąć blokadę stron. Filtr dla dzieci nie włączy się razem z blokadą stron w Ochronie AI by Paker.
+Nie działa w trybie awaryjnym Windows ani po uruchomieniu innego systemu z pendrive'a. VPN lub przeglądarka z własnym szyfrowanym DNS może ominąć blokadę stron.
 
 ## Budowanie
 `./build.sh` (g++, mingw-w64, NSIS). Próby w Wine: `./build.sh test`, `test/wine.sh`, `test/install.sh`, `test/shots.sh`.

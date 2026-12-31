@@ -72,6 +72,19 @@ AsKid "start $pub\lekcje.exe" | Out-Null; Start-Sleep 6; Check 'gra ze zmienion�
 $log = Get-Content "$data\log.txt" -Raw -Encoding UTF8; Check 'usługa zapisała zamknięcie obu' ($log -match 'zamknięto gra.exe' -and $log -match 'zamknięto lekcje.exe') $log
 $g = Start-Process "$pub\gra.exe" -PassThru; Start-Sleep 6; Check 'u rodzica ta sama gra działa' (-not $g.HasExited); Stop-Process $g -ErrorAction SilentlyContinue
 
+# ── wspólny filtr z Ochroną AI by Paker ──
+$ai = "$nrpt\{7d0c5f1e-3b52-4f0e-9c61-50414b455201}"; $aiDns = '86.54.11.1;86.54.11.201;9.9.9.9'
+New-Item $ai -Force | Out-Null; New-ItemProperty $ai Name -PropertyType MultiString -Value @('.') | Out-Null
+New-ItemProperty $ai Version -PropertyType DWord -Value 2 | Out-Null; New-ItemProperty $ai ConfigOptions -PropertyType DWord -Value 8 | Out-Null
+New-ItemProperty $ai GenericDNSServers -PropertyType String -Value $aiDns | Out-Null
+Ask SET 2468 $kid "on=1\n$days\nadult=1\nsite=tiktok.com\napp=0,gra.exe" | Out-Null
+Check 'Ochrona AI: filtr dziecka w jej regule' (Wait-For { (Get-ItemProperty $ai).GenericDNSServers -match '86.54.11.12' } 20)
+Check 'Ochrona AI: bez drugiej reguły' (-not (Test-Path "$nrpt\{4a2f6c10-91d7-4b8e-a3c5-50414b455212}"))
+Check 'Ochrona AI: filtr nie jest zgłaszany jako zajęty' (((Ask INFO 2468 $kid) -split "`n")[10] -eq '0')
+Ask SET 2468 $kid "on=1\n$days\nai=1\nsite=tiktok.com\napp=0,gra.exe" | Out-Null
+Check 'Ochrona AI: jej filtr wraca' (Wait-For { (Get-ItemProperty $ai).GenericDNSServers -eq $aiDns } 20)
+Remove-Item $ai -Recurse -Force; Start-Sleep 5
+
 # ── strony ──
 Check 'reguła stron wpisana' (Test-Path $nrpt\*50414b455211*)
 foreach ($n in 'tiktok.com', 'www.tiktok.com', 'chatgpt.com', 'claude.ai') { Check "blokada $n" (-not (Dns $n)) }
@@ -105,8 +118,9 @@ Ask ADD 2468 $kid 30 | Out-Null; Login; Check 'po dodaniu czasu dziecko wraca' (
 Start-Sleep 25; Check 'i nie jest wylogowane' ((KidState) -eq 'Active')
 
 # ── aktualizacja zachowuje zasady ──
-$p = Start-Process $setup /S -PassThru -Wait; Check 'aktualizacja' ($p.ExitCode -eq 0 -and (Wait-For { (Get-Service $svc).Status -eq 'Running' } 15))
-Start-Sleep 3; $g = Ask GET 2468 $kid; Check 'PIN i zasady zostały' ($g -match 'on=1' -and $g -match 'site=tiktok.com') $g
+$p = Start-Process $setup '/S /CZESC' -PassThru -Wait; Check 'aktualizacja' ($p.ExitCode -eq 0 -and (Wait-For { (Get-Service $svc).Status -eq 'Running' } 15))
+Start-Sleep 3; $g = Ask GET 2468 $kid; Check 'część Ochrony AI: bez skrótu' (-not (Get-ChildItem "$env:ProgramData\Microsoft\Windows\Start Menu\Programs" -Filter '*by Paker.lnk'))
+Check 'PIN i zasady zostały' ($g -match 'on=1' -and $g -match 'site=tiktok.com') $g
 Copy-Item "$data\log.txt" win\ -ErrorAction SilentlyContinue
 
 # ── odinstalowanie ──

@@ -19,7 +19,7 @@ const COLORREF ORANGE = RGB(240, 138, 36), NAVY = RGB(30, 41, 59);
 COLORREF BG, INK, DIM, RED, GREEN, CARD, LINE, TRACK, FIELD; bool dark = false;
 
 HINSTANCE inst; HWND wnd, combo; HFONT font, bold, head, huge; HBRUSH bg, white, field; int dpi = 96, page = P_LOGIN;
-std::vector<HWND> pages[P_COUNT]; std::string pin; bool firstPin = false, dirty = false, filling = false, offline = false;
+std::vector<HWND> pages[P_COUNT]; std::string pin; bool pinOnly = false, firstPin = false, dirty = false, filling = false, offline = false;
 struct Account { std::string sid; std::wstring name; bool admin, on; };
 std::vector<Account> accounts; int sel = -1; Rules rules; std::vector<std::string> info; std::map<std::string, Report> history; std::wstring message; bool messageBad = false;
 HWND appList, appCombo, appLimit, siteEdit, dateCombo, reportList, days[7][3];
@@ -190,6 +190,7 @@ void login() {
         if (a.size() < 4) { say(problem("ERR\nshort"), true); return; }
         if (a != textOf(item(E_LOGIN2))) { say(TR("PIN-y się różnią.", "The PINs do not match."), true); return; }
         pin.clear(); if (!call("SETPIN", utf8(a), b)) return;
+        if (pinOnly) { DestroyWindow(wnd); return; }
     }
     pin = utf8(a); if (pin.empty()) return;
     if (!call("LIST", "", b)) { pin.clear(); SetWindowTextW(item(E_LOGIN), L""); SetFocus(item(E_LOGIN)); return; }
@@ -411,8 +412,8 @@ void shots(const std::wstring &dir, const std::wstring &code) {
     for (int i = 0; i < 6; i++) { if (i == P_REPORT) loadReport(); showPage(i); save(i + 1); }
     DestroyWindow(wnd);
 }
-int panelMain(bool setup, const std::wstring &dir, const std::wstring &code) {
-    inst = GetModuleHandleW(NULL); HDC dc = GetDC(NULL); dpi = GetDeviceCaps(dc, LOGPIXELSY); ReleaseDC(NULL, dc);
+int panelMain(bool setup, const std::wstring &dir, const std::wstring &code, bool only) {
+    pinOnly = only; inst = GetModuleHandleW(NULL); HDC dc = GetDC(NULL); dpi = GetDeviceCaps(dc, LOGPIXELSY); ReleaseDC(NULL, dc);
     std::string a; for (int i = 0; i < 20 && !ask("HELLO", a); i++) Sleep(250);
     const wchar_t *T = TR("Kontrola rodzicielska by Paker", "Parental Control by Paker"); auto p = split(a, '\n');
     if (p.size() < 3 || p[0] != "OK") { MessageBoxW(NULL, TR("Usługa programu nie działa. Uruchom ponownie komputer, a jeśli to nie pomoże – zainstaluj program ponownie.", "The program's service is not running. Restart the computer; if that does not help, reinstall the program."), T, MB_ICONERROR); return 1; }
@@ -422,7 +423,8 @@ int panelMain(bool setup, const std::wstring &dir, const std::wstring &code) {
         if (setup) return 1;
         return (INT_PTR)ShellExecuteW(NULL, L"runas", selfPath().c_str(), L"/setup", NULL, SW_SHOWNORMAL) > 32 ? 0 : 1;
     }
-    if (has && admin && dir.empty() && MessageBoxW(NULL, TR("Panel działa jako administrator. Ustawić nowy PIN?\n\nWybierz „Nie”, jeśli pamiętasz obecny.", "The panel is running as administrator. Set a new PIN?\n\nChoose No if you remember the current one."), T, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) == IDYES) firstPin = true;
+    if (only) { if (!admin) return 1; firstPin = true; }
+    else if (has && admin && dir.empty() && MessageBoxW(NULL, TR("Panel działa jako administrator. Ustawić nowy PIN?\n\nWybierz „Nie”, jeśli pamiętasz obecny.", "The panel is running as administrator. Set a new PIN?\n\nChoose No if you remember the current one."), T, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) == IDYES) firstPin = true;
 #else
     (void)setup; (void)admin; if (!dir.empty()) firstPin = false;
 #endif
