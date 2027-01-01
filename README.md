@@ -1,4 +1,4 @@
-# Kontrola rodzicielska by Paker 0.1.2 (wersja testowa)
+# Kontrola rodzicielska by Paker 0.1.3 (wersja testowa)
 
 Darmowe limity czasu, blokada gier i stron na komputerze dziecka. Windows 10 i 11 (64-bit), bez konta i bez serwera: wszystko zostaje na komputerze.
 

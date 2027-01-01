@@ -15,7 +15,7 @@ namespace {
 enum { P_TODAY, P_TIME, P_APPS, P_SITES, P_REPORT, P_SETTINGS, P_LOGIN, P_COUNT };
 enum { B_NAV = 100, C_USER = 120, B_SAVE, B_AD, B_ADD15, B_ADD30, B_ADD60, B_SUB15, B_LOCK, K_ON, B_COPY, C_DAY = 140, C_APP = 170, C_APPLIM, B_APPADD, B_APPDEL,
        B_BROWSE, L_APPS, K_ADULT, K_AI, E_SITES, C_DATE, L_REPORT, E_OLD, E_NEW, E_NEW2, B_PIN, B_FEEDBACK, B_SITE, E_LOGIN, E_LOGIN2, B_LOGIN, B_ACCOUNT, C_THEME, C_LANG, M_AD = WM_APP + 1 };
-const COLORREF ORANGE = RGB(240, 138, 36), NAVY = RGB(30, 41, 59);
+const COLORREF ORANGE = RGB(249, 115, 22), NAVY = RGB(20, 27, 42);
 COLORREF BG, INK, DIM, RED, GREEN, CARD, LINE, TRACK, FIELD; bool dark = false;
 
 HINSTANCE inst; HWND wnd, combo; HFONT font, bold, head, huge; HBRUSH bg, white, field; int dpi = 96, page = P_LOGIN;
@@ -36,8 +36,8 @@ void pickTheme() {
     std::wstring t = setting(L"Theme"); DWORD light = 1, n = 4;
     RegGetValueW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", L"AppsUseLightTheme", RRF_RT_REG_DWORD, NULL, &light, &n);
     dark = t == L"dark" || (t != L"light" && !light);
-    BG = dark ? RGB(17, 20, 27) : RGB(246, 247, 249); CARD = dark ? RGB(28, 33, 43) : RGB(255, 255, 255); FIELD = dark ? RGB(36, 42, 54) : RGB(255, 255, 255); LINE = dark ? RGB(52, 60, 76) : RGB(222, 225, 230); TRACK = dark ? RGB(52, 60, 76) : RGB(230, 232, 236);
-    INK = dark ? RGB(240, 242, 246) : RGB(29, 29, 31); DIM = dark ? RGB(170, 178, 192) : RGB(95, 99, 108); RED = dark ? RGB(255, 120, 120) : RGB(190, 45, 45); GREEN = dark ? RGB(96, 208, 140) : RGB(22, 130, 70);
+    BG = dark ? RGB(11, 16, 27) : RGB(246, 247, 250); CARD = dark ? RGB(20, 27, 42) : RGB(255, 255, 255); FIELD = dark ? RGB(31, 40, 58) : RGB(255, 255, 255); LINE = dark ? RGB(38, 49, 71) : RGB(225, 230, 238); TRACK = dark ? RGB(38, 49, 71) : RGB(225, 230, 238);
+    INK = dark ? RGB(243, 246, 251) : RGB(16, 24, 40); DIM = dark ? RGB(179, 191, 211) : RGB(75, 88, 112); RED = dark ? RGB(255, 120, 120) : RGB(190, 45, 45); GREEN = dark ? RGB(96, 208, 140) : RGB(22, 130, 70);
     for (HBRUSH *b : {&bg, &white, &field}) if (*b) DeleteObject(*b);
     bg = CreateSolidBrush(BG); white = CreateSolidBrush(CARD); field = CreateSolidBrush(FIELD);
 }
@@ -239,7 +239,7 @@ void paint(HDC dc) {
     RECT nav = {0, 0, S(190), r.bottom}; HBRUSH n = CreateSolidBrush(NAVY); FillRect(dc, &nav, n); DeleteObject(n);
     std::wstring brand = TR("Kontrola rodzicielska", "Parental Control"); SIZE z; SelectObject(dc, bold); GetTextExtentPoint32W(dc, brand.c_str(), (int)brand.size(), &z);
     HFONT slim = z.cx > S(164) ? CreateFontW(-S(12), 0, 0, 0, FW_SEMIBOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI") : NULL;
-    text(dc, slim ? slim : bold, RGB(255, 255, 255), brand, 18, 18, 168, 24, DT_SINGLELINE); SelectObject(dc, font); if (slim) DeleteObject(slim); text(dc, font, RGB(170, 182, 200), L"by Paker", 18, 40, 166, 22, DT_SINGLELINE);
+    text(dc, slim ? slim : bold, RGB(255, 255, 255), brand, 18, 18, 168, 24, DT_SINGLELINE); SelectObject(dc, font); if (slim) DeleteObject(slim); text(dc, font, RGB(179, 191, 211), L"by Paker", 18, 40, 166, 22, DT_SINGLELINE);
     text(dc, font, DIM, TR("Konto dziecka:", "Child's account:"), 214, 22, 110, 22, DT_SINGLELINE);
     if (!message.empty()) text(dc, font, messageBad ? RED : GREEN, message, 214, 524, page == P_TODAY || page >= P_REPORT ? 630 : 470, 40);
     if (page == P_TODAY) {
@@ -289,9 +289,9 @@ void paint(HDC dc) {
     }
 }
 void drawNav(const DRAWITEMSTRUCT *d) {
-    bool on = (int)d->CtlID - B_NAV == page; HBRUSH b = CreateSolidBrush(on ? RGB(51, 65, 89) : NAVY); FillRect(d->hDC, &d->rcItem, b); DeleteObject(b);
+    bool on = (int)d->CtlID - B_NAV == page; HBRUSH b = CreateSolidBrush(on ? RGB(38, 49, 71) : NAVY); FillRect(d->hDC, &d->rcItem, b); DeleteObject(b);
     if (on) { RECT m = {0, 0, S(4), d->rcItem.bottom}; HBRUSH o = CreateSolidBrush(ORANGE); FillRect(d->hDC, &m, o); DeleteObject(o); }
-    SetBkMode(d->hDC, TRANSPARENT); SetTextColor(d->hDC, on ? RGB(255, 255, 255) : RGB(203, 212, 226)); SelectObject(d->hDC, on ? bold : font);
+    SetBkMode(d->hDC, TRANSPARENT); SetTextColor(d->hDC, on ? RGB(255, 255, 255) : RGB(179, 191, 211)); SelectObject(d->hDC, on ? bold : font);
     RECT r = d->rcItem; r.left += S(20); DrawTextW(d->hDC, textOf(d->hwndItem).c_str(), -1, &r, DT_SINGLELINE | DT_VCENTER);
     if (d->itemState & ODS_FOCUS) { RECT f = d->rcItem; InflateRect(&f, -3, -3); DrawFocusRect(d->hDC, &f); }
 }

@@ -7,7 +7,7 @@
 #define PIPE_NAME L"\\\\.\\pipe\\PakerParentalControl"
 #endif
 #define SERVICE_NAME L"PakerParentalControl"
-#define VERSION L"0.1.2"
+#define VERSION L"0.1.3"
 std::wstring wide(const std::string &s);
 std::string utf8(const std::wstring &w);
 bool ask(const std::string &request, std::string &answer);     // false = usługa nie odpowiada

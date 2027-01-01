@@ -66,11 +66,11 @@ LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_LBUTTONDOWN: if (!wasBlocked) { hideIn = 0; ShowWindow(h, SW_HIDE); } return 0;
     case WM_PAINT: {
         PAINTSTRUCT p; HDC dc = BeginPaint(h, &p); RECT r; GetClientRect(h, &r);
-        HBRUSH bg = CreateSolidBrush(RGB(30, 41, 59)), bar = CreateSolidBrush(RGB(240, 138, 36));
+        HBRUSH bg = CreateSolidBrush(RGB(20, 27, 42)), bar = CreateSolidBrush(RGB(249, 115, 22));
         FillRect(dc, &r, bg); RECT b = {0, 0, S(6), r.bottom}; FillRect(dc, &b, bar); DeleteObject(bg); DeleteObject(bar);
         SetBkMode(dc, TRANSPARENT); SelectObject(dc, big); SetTextColor(dc, RGB(255, 255, 255));
         RECT a = {S(24), S(14), r.right - S(16), S(50)}; DrawTextW(dc, title.c_str(), -1, &a, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS);
-        SelectObject(dc, small_); SetTextColor(dc, RGB(214, 222, 235));
+        SelectObject(dc, small_); SetTextColor(dc, RGB(179, 191, 211));
         RECT c = {S(24), S(54), r.right - S(16), r.bottom - S(8)}; DrawTextW(dc, text.c_str(), -1, &c, DT_WORDBREAK | DT_NOPREFIX);
         EndPaint(h, &p); return 0;
     }

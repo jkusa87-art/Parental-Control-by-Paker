@@ -1,6 +1,5 @@
-## 0.1.2 (wersja testowa)
+## 0.1.3 (wersja testowa)
 
-- Działa razem z blokadą stron oszustów w Ochronie AI by Paker: filtr 18+ i ta blokada już się nie wykluczają.
-- Może być częścią Ochrony AI by Paker i otwierać się z jej okna.
+Program ma teraz te same kolory co strona PakerSoft.com, Menedżer Paker i Launcher: wspólne tło, karty i pomarańczowe wyróżnienie, w jasnym i ciemnym wyglądzie. Napisy są czytelniejsze.
 
-Works together with scam site blocking in AI Security by Paker: the 18+ filter and that blocking no longer exclude each other. It can also be installed as a part of AI Security by Paker and open from its window.
+The program now uses the same colours as PakerSoft.com, Paker Manager and the Launcher: a shared background, cards and orange accent, in both the light and dark look. Text is easier to read.

@@ -6,12 +6,12 @@ def icon(S=1024, hand=0):
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); k = S / 1024
     b = lambda *v: tuple(x * k for x in v)
     d.rounded_rectangle(b(32, 32, 992, 992), 200 * k, fill=(30, 41, 59, 255))
-    d.ellipse(b(152, 152, 872, 872), fill=(240, 138, 36, 255)); d.ellipse(b(212, 212, 812, 812), fill="white")
+    d.ellipse(b(152, 152, 872, 872), fill=(249, 115, 22, 255)); d.ellipse(b(212, 212, 812, 812), fill="white")
     for a in range(0, 360, 90):
-        x, y = 512 + 250 * math.cos(math.radians(a)), 512 + 250 * math.sin(math.radians(a)); d.ellipse(b(x - 20, y - 20, x + 20, y + 20), fill=(240, 138, 36, 255))
+        x, y = 512 + 250 * math.cos(math.radians(a)), 512 + 250 * math.sin(math.radians(a)); d.ellipse(b(x - 20, y - 20, x + 20, y + 20), fill=(249, 115, 22, 255))
     def person(cx, top, s, c):
         d.ellipse(b(cx - 62 * s, top, cx + 62 * s, top + 124 * s), fill=c); d.rounded_rectangle(b(cx - 90 * s, top + 142 * s, cx + 90 * s, 706), 70 * s * k, fill=c)
-    person(440, 340, 1, (30, 41, 59, 255)); person(610, 470, .72, (240, 138, 36, 255))
+    person(440, 340, 1, (30, 41, 59, 255)); person(610, 470, .72, (249, 115, 22, 255))
     if hand is not None:
         a = math.radians(-60 + hand); d.line(b(512, 512, 512 + 1, 512), width=1)
         x, y = 512 + 330 * math.cos(a), 512 + 330 * math.sin(a); d.ellipse(b(x - 38, y - 38, x + 38, y + 38), fill=(30, 41, 59, 255))
